@@ -5,1894 +5,624 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1.0" />
     <title>🎂 Happy Birthday! 🎂</title>
-    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;900&display=swap"
+    <link
+        href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;900&family=Caveat:wght@400;600;700&display=swap"
         rel="stylesheet" />
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --pink: #ff69b4;
-            --deep-pink: #ff3a9f;
-            --light-pink: #ffd6ec;
-            --rose: #e05595;
-            --purple: #b39ddb;
-        }
-
-        body {
-            font-family: 'Nunito', sans-serif;
-            background: #fff0f5;
-            overflow-x: hidden;
-        }
-
-        /* ─── PAGES ─── */
-        .page {
-            position: fixed;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            transition: opacity .8s ease, transform .8s ease;
-            z-index: 10;
-        }
-
-        .page.hidden {
-            opacity: 0;
-            pointer-events: none;
-            transform: scale(1.05);
-        }
-
-        .page.gone {
-            display: none;
-        }
-
-        /* ─── CONFETTI ─── */
-        .confetti {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 9998;
-            overflow: hidden;
-        }
-
-        .cf {
-            position: absolute;
-            top: -20px;
-            width: 10px;
-            height: 10px;
-            opacity: 0;
-            animation: cfFall linear infinite;
-            border-radius: 2px;
-        }
-
-        @keyframes cfFall {
-            0% {
-                transform: translateY(0) rotate(0);
-                opacity: .9;
-            }
-
-            100% {
-                transform: translateY(110vh) rotate(720deg);
-                opacity: 0;
-            }
-        }
-
-        /* ─────────────────────────────────────────
-   PAGE 1 — SURPRISE
-───────────────────────────────────────── */
-        #p1 {
-            background: linear-gradient(135deg, #ff6eb4 0%, #ff94c2 40%, #ffb3d9 70%, #ffd6ec 100%);
-        }
-
-        .surprise-card {
-            background: rgba(255, 255, 255, .25);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 2px solid rgba(255, 255, 255, .5);
-            border-radius: 32px;
-            padding: 50px 55px;
-            text-align: center;
-            box-shadow: 0 25px 70px rgba(220, 0, 120, .3), inset 0 1px 0 rgba(255, 255, 255, .6);
-            max-width: 500px;
-            width: 90%;
-        }
-
-        .surprise-card h1 {
-            font-family: 'Pacifico', cursive;
-            font-size: clamp(2.2rem, 6vw, 3.5rem);
-            color: #fff;
-            text-shadow: 2px 3px 12px rgba(180, 0, 90, .35);
-            margin-bottom: 8px;
-        }
-
-        .big-emoji {
-            font-size: 3.5rem;
-            display: block;
-            margin: 12px 0;
-            animation: wobble 1.4s ease-in-out infinite;
-        }
-
-        @keyframes wobble {
-
-            0%,
-            100% {
-                transform: rotate(-8deg);
-            }
-
-            50% {
-                transform: rotate(8deg);
-            }
-        }
-
-        .surprise-card p {
-            font-size: 1.25rem;
-            color: #fff;
-            font-weight: 700;
-            margin: 12px 0 28px;
-            line-height: 1.6;
-            text-shadow: 0 1px 4px rgba(180, 0, 80, .25);
-        }
-
-        .shinchan-top {
-            width: 110px;
-            margin: 0 auto 16px;
-            filter: drop-shadow(0 6px 12px rgba(200, 0, 100, .3));
-            animation: float 3s ease-in-out infinite;
-        }
-
-        @keyframes float {
-
-            0%,
-            100% {
-                transform: translateY(0);
-            }
-
-            50% {
-                transform: translateY(-10px);
-            }
-        }
-
-        .btn-row {
-            display: flex;
-            gap: 16px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn-yes {
-            background: linear-gradient(135deg, #ff3a9f, #ff69b4);
-            color: #fff;
-            border: none;
-            padding: 16px 50px;
-            border-radius: 50px;
-            font-size: 1.15rem;
-            font-family: 'Nunito', sans-serif;
-            font-weight: 900;
-            cursor: pointer;
-            box-shadow: 0 6px 25px rgba(255, 58, 159, .5);
-            transition: .25s;
-            letter-spacing: .5px;
-        }
-
-        .btn-yes:hover {
-            transform: translateY(-4px) scale(1.06);
-            box-shadow: 0 12px 35px rgba(255, 58, 159, .6);
-        }
-
-        .btn-no {
-            background: rgba(255, 255, 255, .25);
-            color: #fff;
-            border: 2px solid rgba(255, 255, 255, .7);
-            padding: 16px 50px;
-            border-radius: 50px;
-            font-size: 1.15rem;
-            font-family: 'Nunito', sans-serif;
-            font-weight: 900;
-            cursor: pointer;
-            transition: .25s;
-            position: relative;
-        }
-
-        .btn-no:hover {
-            background: rgba(255, 255, 255, .4);
-        }
-
-        /* ─────────────────────────────────────────
-   PAGE 2 — GIANT CAKE
-───────────────────────────────────────── */
-        #p2 {
-            background: radial-gradient(ellipse at top, #ffb3d9 0%, #ff69b4 40%, #e05595 100%);
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        .cake-pg-title {
-            font-family: 'Pacifico', cursive;
-            font-size: clamp(2rem, 5vw, 3.2rem);
-            color: #fff;
-            text-shadow: 3px 4px 15px rgba(150, 0, 80, .35);
-            margin-bottom: 6px;
-            text-align: center;
-            animation: glow 2s ease-in-out infinite;
-        }
-
-        @keyframes glow {
-
-            0%,
-            100% {
-                text-shadow: 3px 4px 15px rgba(150, 0, 80, .35);
-            }
-
-            50% {
-                text-shadow: 3px 4px 35px rgba(255, 255, 255, .8), 0 0 60px rgba(255, 100, 180, .5);
-            }
-        }
-
-        .cake-pg-sub {
-            color: #fff;
-            font-size: 1.1rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            text-align: center;
-            opacity: .95;
-        }
-
-        .blow-hint {
-            font-size: 1rem;
-            color: #fff;
-            font-weight: 800;
-            margin-top: 14px;
-            opacity: 0;
-            transition: opacity .6s;
-            background: rgba(255, 255, 255, .25);
-            padding: 10px 28px;
-            border-radius: 50px;
-            backdrop-filter: blur(8px);
-            border: 1.5px solid rgba(255, 255, 255, .5);
-            animation: pulse-hint 1.5s ease-in-out infinite;
-        }
-
-        .blow-hint.show {
-            opacity: 1;
-        }
-
-        @keyframes pulse-hint {
-
-            0%,
-            100% {
-                transform: scale(1);
-            }
-
-            50% {
-                transform: scale(1.04);
-            }
-        }
-
-        /* GIANT CAKE SVG wrapper */
-        .big-cake-wrap {
-            position: relative;
-            cursor: pointer;
-            filter: drop-shadow(0 10px 40px rgba(200, 0, 120, .4));
-            transition: transform .3s;
-        }
-
-        .big-cake-wrap:hover {
-            transform: scale(1.03);
-        }
-
-        .big-cake-wrap svg {
-            width: min(280px, 70vw);
-            height: auto;
-        }
-
-        /* Candle flames */
-        .flame {
-            animation: flicker .15s ease-in-out infinite alternate;
-            transform-origin: bottom center;
-        }
-
-        @keyframes flicker {
-            0% {
-                transform: scaleX(1) scaleY(1);
-            }
-
-            100% {
-                transform: scaleX(.85) scaleY(1.1);
-            }
-        }
-
-        .flame.blown {
-            display: none;
-        }
-
-        /* smoke after blow */
-        .smoke {
-            animation: smokeRise 1.5s ease-out forwards;
-            transform-origin: bottom center;
-            opacity: 0;
-        }
-
-        @keyframes smokeRise {
-            0% {
-                opacity: .6;
-                transform: translateY(0) scale(1);
-            }
-
-            100% {
-                opacity: 0;
-                transform: translateY(-30px) scale(2.5);
-            }
-        }
-
-        /* ─────────────────────────────────────────
-   PAGE 3 — MAIN
-───────────────────────────────────────── */
-        #p3 {
-            position: relative;
-            flex-direction: column;
-            overflow-y: auto;
-            overflow-x: hidden;
-            background: #fff0f5;
-            padding-bottom: 60px;
-            justify-content: flex-start;
-        }
-
-        /* Floating sparkles bg */
-        .sparkle-bg {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
-
-        .sp {
-            position: absolute;
-            font-size: 1.4rem;
-            animation: spFloat linear infinite;
-            opacity: .35;
-        }
-
-        @keyframes spFloat {
-            0% {
-                transform: translateY(100vh) rotate(0);
-                opacity: .4;
-            }
-
-            100% {
-                transform: translateY(-10vh) rotate(360deg);
-                opacity: 0;
-            }
-        }
-
-        /* HEADER */
-        .main-header {
-            width: 100%;
-            text-align: center;
-            padding: 40px 20px 24px;
-            background: linear-gradient(135deg, #ff3a9f, #ff69b4, #ffb3d9);
-            position: relative;
-            overflow: hidden;
-            z-index: 1;
-            box-shadow: 0 6px 30px rgba(220, 0, 120, .3);
-        }
-
-        .main-header::after {
-            content: '';
-            position: absolute;
-            bottom: -1px;
-            left: 0;
-            right: 0;
-            height: 30px;
-            background: #fff0f5;
-            clip-path: ellipse(55% 100% at 50% 100%);
-        }
-
-        .main-header h1 {
-            font-family: 'Pacifico', cursive;
-            font-size: clamp(2.5rem, 7vw, 4.5rem);
-            color: #fff;
-            text-shadow: 3px 4px 12px rgba(160, 0, 80, .35);
-            animation: hglow 2.5s ease-in-out infinite;
-        }
-
-        @keyframes hglow {
-
-            0%,
-            100% {
-                text-shadow: 3px 4px 12px rgba(160, 0, 80, .35);
-            }
-
-            50% {
-                text-shadow: 0 0 30px #fff, 0 0 60px #ff69b4;
-            }
-        }
-
-        .main-header p {
-            color: #fff;
-            font-size: 1.2rem;
-            font-weight: 700;
-            margin-top: 8px;
-            opacity: .9;
-        }
-
-        .emoji-strip {
-            font-size: 2rem;
-            margin-top: 12px;
-            display: block;
-            letter-spacing: 4px;
-        }
-
-        /* MUSIC BAR */
-        .music-bar {
-            position: fixed;
-            top: 16px;
-            right: 16px;
-            z-index: 9999;
-            background: rgba(255, 255, 255, .35);
-            backdrop-filter: blur(12px);
-            border: 1.5px solid rgba(255, 255, 255, .6);
-            border-radius: 50px;
-            padding: 10px 18px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            box-shadow: 0 4px 20px rgba(220, 0, 120, .2);
-            cursor: pointer;
-            font-family: 'Nunito', sans-serif;
-            font-weight: 700;
-            font-size: .9rem;
-            color: #e05595;
-        }
-
-        .music-bar .bars {
-            display: flex;
-            gap: 3px;
-            align-items: flex-end;
-            height: 18px;
-        }
-
-        .music-bar .bar {
-            width: 3px;
-            background: linear-gradient(to top, #ff3a9f, #ff94c2);
-            border-radius: 2px;
-            animation: barAnim .8s ease-in-out infinite;
-        }
-
-        .music-bar .bar:nth-child(2) {
-            animation-delay: .15s;
-            height: 12px;
-        }
-
-        .music-bar .bar:nth-child(3) {
-            animation-delay: .3s;
-            height: 8px;
-        }
-
-        .music-bar .bar:nth-child(1) {
-            height: 16px;
-        }
-
-        .music-bar .bar:nth-child(4) {
-            animation-delay: .45s;
-            height: 10px;
-        }
-
-        @keyframes barAnim {
-
-            0%,
-            100% {
-                transform: scaleY(.4);
-            }
-
-            50% {
-                transform: scaleY(1);
-            }
-        }
-
-        .music-bar.paused .bar {
-            animation: none;
-            transform: scaleY(.4);
-        }
-
-        /* ─── SCATTERED PHOTOS ─── */
-        .scatter-container {
-            position: relative;
-            width: 100%;
-            height: 2500px;
-            z-index: 2;
-            overflow: visible;
-        }
-
-        .scatter-pol {
-            position: absolute;
-            cursor: pointer;
-            transition: transform .4s cubic-bezier(.34, 1.56, .64, 1), box-shadow .3s;
-            z-index: 1;
-            will-change: transform;
-        }
-
-        .scatter-pol:hover {
-            transform: rotate(0deg) scale(1.4) !important;
-            z-index: 50;
-        }
-
-        .scatter-pol:hover .polaroid {
-            box-shadow: 0 30px 70px rgba(255, 60, 160, .5), 0 12px 35px rgba(0, 0, 0, .3);
-        }
-
-        /* Float animations with different speeds */
-        @keyframes floatA {
-
-            0%,
-            100% {
-                transform: var(--rot) translateY(0);
-            }
-
-            50% {
-                transform: var(--rot) translateY(-12px);
-            }
-        }
-
-        @keyframes floatB {
-
-            0%,
-            100% {
-                transform: var(--rot) translateY(0) translateX(0);
-            }
-
-            33% {
-                transform: var(--rot) translateY(-8px) translateX(5px);
-            }
-
-            66% {
-                transform: var(--rot) translateY(4px) translateX(-5px);
-            }
-        }
-
-        @keyframes floatC {
-
-            0%,
-            100% {
-                transform: var(--rot) translateY(0);
-            }
-
-            50% {
-                transform: var(--rot) translateY(-15px);
-            }
-        }
-
-        /* POLAROID CARD */
-        .polaroid {
-            background: #fff;
-            padding: 10px 10px 38px;
-            box-shadow: 0 8px 25px rgba(255, 100, 180, .25), 0 3px 12px rgba(0, 0, 0, .15);
-            border-radius: 3px;
-            position: relative;
-            transition: box-shadow .3s;
-        }
-
-        /* Shimmer */
-        .polaroid::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, .45) 50%, transparent 60%);
-            background-size: 200% 200%;
-            animation: shimmer 3s linear infinite;
-            border-radius: 3px;
-            pointer-events: none;
-        }
-
-        @keyframes shimmer {
-            0% {
-                background-position: 200% 0;
-            }
-
-            100% {
-                background-position: -200% 0;
-            }
-        }
-
-        .pol-inner {
-            width: 260px;
-            height: 260px;
-            overflow: hidden;
-            border-radius: 2px;
-            position: relative;
-        }
-
-        .pol-inner .img-fill {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-
-        .pol-label {
-            position: absolute;
-            bottom: 10px;
-            left: 0;
-            right: 0;
-            text-align: center;
-            font-family: 'Pacifico', cursive;
-            font-size: .9rem;
-            color: #d4699a;
-        }
-
-        /* Responsive — smaller polaroids on small screens */
-        @media (max-width: 768px) {
-            .scatter-container {
-                height: 3100px;
-            }
-
-            .pol-inner {
-                width: 180px;
-                height: 180px;
-            }
-
-            .polaroid {
-                padding: 8px 8px 34px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .scatter-container {
-                height: 3500px;
-            }
-
-            .pol-inner {
-                width: 140px;
-                height: 140px;
-            }
-
-            .polaroid {
-                padding: 6px 6px 28px;
-            }
-
-            .pol-label {
-                font-size: .65rem;
-                bottom: 6px;
-            }
-        }
-
-        /* LIGHTBOX */
-        .lightbox {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, .75);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            z-index: 9000;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity .3s;
-        }
-
-        .lightbox.open {
-            opacity: 1;
-            pointer-events: all;
-        }
-
-        /* Full-image polaroids (no crop) */
-        .pol-full .img-fill {
-            object-fit: contain !important;
-            background: #fff;
-        }
-
-        .lb-card {
-            background: linear-gradient(145deg, #fff 0%, #fff5f9 100%);
-            border-radius: 20px;
-            padding: 30px;
-            box-shadow: 0 30px 80px rgba(0, 0, 0, .4), 0 0 60px rgba(255, 105, 180, .15);
-            transform: scale(.8);
-            transition: transform .35s cubic-bezier(.34, 1.56, .64, 1);
-            position: relative;
-            max-width: 750px;
-            width: 92%;
-            display: flex;
-            gap: 30px;
-            align-items: stretch;
-        }
-
-        .lightbox.open .lb-card {
-            transform: scale(1);
-        }
-
-        .lb-left {
-            flex-shrink: 0;
-        }
-
-        .lb-img {
-            width: 420px;
-            height: 420px;
-            object-fit: cover;
-            display: block;
-            border-radius: 12px;
-            box-shadow: 0 12px 35px rgba(255, 100, 180, .25), 0 4px 15px rgba(0, 0, 0, .15);
-        }
-
-        .lb-right {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 10px 0;
-        }
-
-        .lb-heading {
-            font-family: 'Pacifico', cursive;
-            font-size: 1.8rem;
-            color: var(--rose);
-            margin-bottom: 8px;
-            text-shadow: 0 2px 8px rgba(255, 105, 180, .2);
-        }
-
-        .lb-divider {
-            width: 60px;
-            height: 3px;
-            background: linear-gradient(90deg, var(--pink), var(--purple));
-            border-radius: 3px;
-            margin-bottom: 16px;
-        }
-
-        .lb-label {
-            font-family: 'Pacifico', cursive;
-            font-size: 1.4rem;
-            color: var(--deep-pink);
-            margin-bottom: 12px;
-        }
-
-        .lb-caption {
-            font-family: 'Nunito', sans-serif;
-            font-size: 1rem;
-            color: #c0709a;
-            line-height: 1.7;
-            font-weight: 600;
-            font-style: italic;
-        }
-
-        .lb-emoji-row {
-            margin-top: 16px;
-            font-size: 1.5rem;
-            letter-spacing: 6px;
-        }
-
-        .lb-close {
-            position: absolute;
-            top: -14px;
-            right: -14px;
-            width: 42px;
-            height: 42px;
-            background: linear-gradient(135deg, #ff3a9f, #ff69b4);
-            border: 3px solid #fff;
-            border-radius: 50%;
-            font-size: 1.3rem;
-            line-height: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            color: #fff;
-            font-weight: 900;
-            box-shadow: 0 4px 18px rgba(200, 0, 100, .45);
-            transition: transform .2s;
-        }
-
-        .lb-close:hover {
-            transform: scale(1.15) rotate(90deg);
-        }
-
-        /* Lightbox responsive */
-        @media (max-width: 650px) {
-            .lb-card {
-                flex-direction: column;
-                padding: 20px;
-                gap: 16px;
-                max-width: 380px;
-            }
-
-            .lb-img {
-                width: 100%;
-                height: 250px;
-            }
-
-            .lb-heading {
-                font-size: 1.4rem;
-            }
-
-            .lb-label {
-                font-size: 1.1rem;
-            }
-        }
-
-        /* CHARACTER CARDS */
-        .chars-section {
-            width: 100%;
-            max-width: 900px;
-            padding: 10px 20px 20px;
-            z-index: 1;
-        }
-
-        .chars-section h2 {
-            font-family: 'Pacifico', cursive;
-            color: var(--rose);
-            font-size: 1.8rem;
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        .chars-row {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 24px;
-        }
-
-        .char-card {
-            background: rgba(255, 255, 255, .65);
-            backdrop-filter: blur(10px);
-            border: 2px solid #ffb3d9;
-            border-radius: 24px;
-            padding: 22px 28px;
-            text-align: center;
-            box-shadow: 0 8px 25px rgba(255, 100, 180, .18);
-            transition: transform .3s, box-shadow .3s;
-            min-width: 140px;
-        }
-
-        .char-card:hover {
-            transform: translateY(-10px) rotate(-2deg);
-            box-shadow: 0 18px 45px rgba(255, 100, 180, .3);
-        }
-
-        .char-card .icon,
-        .char-card img {
-            height: 65px;
-            display: block;
-            margin: 0 auto 12px;
-            animation: iconBounce 2.5s ease-in-out infinite alternate;
-        }
-
-        .char-card:nth-child(even) img {
-            animation-delay: -1s;
-            animation-duration: 3s;
-        }
-
-        .char-card:nth-child(3n) img {
-            animation-delay: -2s;
-            animation-duration: 2s;
-        }
-
-        @keyframes iconBounce {
-            0% {
-                transform: translateY(0) scale(1) rotate(0deg);
-            }
-
-            50% {
-                transform: translateY(-8px) scale(1.1) rotate(5deg);
-            }
-
-            100% {
-                transform: translateY(0) scale(1) rotate(-5deg);
-            }
-        }
-
-        .char-card p {
-            font-weight: 800;
-            color: var(--rose);
-            margin-top: 8px;
-            font-size: 1rem;
-            text-shadow: 0 1px 3px rgba(255, 182, 217, .5);
-        }
-
-        /* MESSAGE SECTION */
-        .msg-section {
-            width: 100%;
-            background: linear-gradient(135deg, rgba(255, 182, 217, .6), rgba(255, 150, 200, .45));
-            backdrop-filter: blur(15px);
-            border: 2px solid #ffb3d9;
-            border-radius: 28px;
-            padding: 36px;
-            text-align: center;
-            box-shadow: 0 12px 35px rgba(255, 100, 180, .2);
-            z-index: 1;
-            position: relative;
-            animation: msgGlow 3s ease-in-out infinite alternate;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            height: fit-content;
-        }
-
-        @keyframes msgGlow {
-            0% {
-                box-shadow: 0 10px 30px rgba(255, 100, 180, .2), 0 0 10px rgba(255, 105, 180, .3);
-                border-color: rgba(255, 179, 217, .5);
-            }
-
-            100% {
-                box-shadow: 0 20px 50px rgba(255, 100, 180, .4), 0 0 30px rgba(255, 105, 180, .7);
-                border-color: #ff3a9f;
-            }
-        }
-
-        /* ─── MAIN CONTENT LAYOUT ─── */
-        .main-content-grid {
-            display: flex;
-            flex-direction: column;
-            gap: 30px;
-            width: 100%;
-            max-width: 1200px;
-            margin: 0 auto 30px;
-            padding: 0 20px;
-            align-items: center;
-            z-index: 2;
-            position: relative;
-        }
-
-        .msg-section h2 {
-            font-family: 'Pacifico', cursive;
-            color: var(--rose);
-            font-size: 1.9rem;
-            margin-bottom: 14px;
-        }
-
-        .msg-section p {
-            color: #c0709a;
-            font-size: 1.05rem;
-            line-height: 1.9;
-            font-weight: 600;
-        }
-
-        .msg-signature {
-            text-align: right;
-            font-family: 'Pacifico', cursive;
-            color: var(--rose);
-            font-size: 1.4rem;
-            margin-top: 18px;
-            margin-right: 12px;
-            width: 100%;
-        }
-
-        /* FOOTER */
-        .site-footer {
-            text-align: center;
-            padding: 16px 16px 60px;
-            color: var(--rose);
-            font-weight: 700;
-            font-size: 1.1rem;
-            z-index: 1;
-            position: relative;
-        }
-
-        /* ─── SCROLL ANIMATIONS ─── */
-        .fade-up {
-            opacity: 0;
-            transform: translateY(50px) scale(0.95);
-            transition: opacity 0.8s ease-out, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
-            will-change: opacity, transform;
-        }
-
-        .fade-up.visible {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-
-        /* ─── SPARKLE BURST ─── */
-        .s-burst {
-            position: fixed;
-            pointer-events: none;
-            font-size: 1.5rem;
-            z-index: 9999;
-            animation: burstAway .9s ease forwards;
-        }
-
-        @keyframes burstAway {
-            0% {
-                opacity: 1;
-                transform: translate(-50%, -50%) scale(.5);
-            }
-
-            100% {
-                opacity: 0;
-                transform: translate(var(--tx), var(--ty)) scale(1.3);
-            }
-        }
-
-        /* ─── HB ANIMATION OVERLAY ─── */
-        #hbOverlay {
-            position: fixed;
-            inset: 0;
-            background: radial-gradient(ellipse at center, #ff3a9f 0%, #c2185b 60%, #880e4f 100%);
-            z-index: 500;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity .6s ease;
-        }
-
-        #hbOverlay.show {
-            opacity: 1;
-            pointer-events: all;
-        }
-
-        #hbOverlay.fadeout {
-            opacity: 0;
-            transition: opacity 1s ease;
-        }
-
-        .hb-letters {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 4px;
-            padding: 0 20px;
-            max-width: 700px;
-        }
-
-        .hb-letter {
-            font-family: 'Pacifico', cursive;
-            font-size: clamp(2.5rem, 8vw, 5.5rem);
-            color: #fff;
-            opacity: 0;
-            transform: translateY(60px) scale(.4) rotate(-15deg);
-            transition: opacity .4s ease, transform .5s cubic-bezier(.34, 1.56, .64, 1);
-            display: inline-block;
-            text-shadow: 0 4px 20px rgba(0, 0, 0, .3), 0 0 40px rgba(255, 200, 230, .5);
-            filter: drop-shadow(0 2px 8px rgba(150, 0, 80, .4));
-        }
-
-        .hb-letter.visible {
-            opacity: 1;
-            transform: translateY(0) scale(1) rotate(0deg);
-        }
-
-        .hb-letter.space {
-            width: 20px;
-        }
-
-        .hb-emoji-row {
-            font-size: 3rem;
-            margin-top: 24px;
-            opacity: 0;
-            transform: scale(.5);
-            transition: opacity .5s ease .5s, transform .6s cubic-bezier(.34, 1.56, .64, 1) .5s;
-            letter-spacing: 8px;
-        }
-
-        .hb-emoji-row.visible {
-            opacity: 1;
-            transform: scale(1);
-        }
-
-        /* floating hearts/stars in overlay */
-        .hb-float {
-            position: absolute;
-            pointer-events: none;
-            font-size: 1.8rem;
-            animation: hbFloat linear infinite;
-            opacity: 0;
-        }
-
-        @keyframes hbFloat {
-            0% {
-                transform: translateY(0) rotate(0deg);
-                opacity: .7;
-            }
-
-            50% {
-                opacity: .9;
-            }
-
-            100% {
-                transform: translateY(-110vh) rotate(360deg);
-                opacity: 0;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
+<!-- MAGNETIC AMBIENT HEARTS CONTAINER -->
+<div class="heart-ambient-bg" id="ambientHearts"></div>
 
-<body>
+<!-- ══════════════════ PAGE 0 — GIFT BOX ══════════════════ -->
+<div class="page" id="p0">
+    <div class="gift-scene">
+        <p
+            style="font-family:'Pacifico',cursive;color:#fff;font-size:clamp(1.6rem,4vw,2.5rem);text-shadow:0 4px 20px rgba(180,0,100,.4);margin-bottom:10px;">
+            For My Golu Molu 💕</p>
 
-    <!-- CONFETTI CONTAINER -->
-    <div class="confetti" id="confetti"></div>
 
-    <!-- SPARKLE BG (page3) -->
-    <div class="sparkle-bg" id="sparkleBg"></div>
 
-    <!-- LIGHTBOX -->
-    <div class="lightbox" id="lightbox">
-        <div class="lb-card">
-            <div class="lb-left">
-                <img class="lb-img" id="lbImg" src="" alt="Lightbox Image" />
-            </div>
-            <div class="lb-right">
-                <div class="lb-heading">📸 Our Memories</div>
-                <div class="lb-divider"></div>
-                <div class="lb-label" id="lbLabel"></div>
-                <div class="lb-caption" id="lbCaption">Write your memory here...</div>
-                <div class="lb-emoji-row">🌸💖✨🦄🌟</div>
-            </div>
-            <div class="lb-close" onclick="closeLightbox()">✕</div>
-        </div>
-    </div>
-
-    <!-- MUSIC BAR -->
-    <div class="music-bar" id="musicBar" onclick="toggleMusic()" style="display:none;">
-        <div class="bars">
-            <div class="bar"></div>
-            <div class="bar"></div>
-            <div class="bar"></div>
-            <div class="bar"></div>
-        </div>
-        🎵 Music
-    </div>
-
-    <!-- ══════════════════ PAGE 1 — SURPRISE ══════════════════ -->
-    <div class="page" id="p1">
-        <div class="surprise-card">
-            <!-- Shinchan SVG -->
-            <div class="shinchan-top">
-                <svg viewBox="0 0 160 210" xmlns="http://www.w3.org/2000/svg">
-                    <!-- party hat -->
-                    <polygon points="80,5 52,62 108,62" fill="#ff69b4" stroke="#ffb3d9" stroke-width="1.5" />
-                    <circle cx="80" cy="5" r="6" fill="#fff" />
-                    <line x1="52" y1="62" x2="108" y2="62" stroke="#ffb3d9" stroke-width="2.5" />
-                    <!-- head -->
-                    <ellipse cx="80" cy="110" rx="46" ry="48" fill="#ffcc44" />
-                    <!-- hair -->
-                    <path d="M 38 100 Q 42 58 80 55 Q 118 58 122 100" fill="#333" />
-                    <!-- eyes -->
-                    <ellipse cx="64" cy="100" rx="9" ry="6" fill="#fff" />
-                    <ellipse cx="96" cy="100" rx="9" ry="6" fill="#fff" />
-                    <circle cx="66" cy="100" r="5" fill="#111" />
-                    <circle cx="67.5" cy="98" r="2" fill="#fff" />
-                    <circle cx="98" cy="100" r="5" fill="#111" />
-                    <circle cx="99.5" cy="98" r="2" fill="#fff" />
-                    <!-- brows -->
-                    <rect x="55" y="87" width="18" height="5" rx="2.5" fill="#333" />
-                    <rect x="87" y="87" width="18" height="5" rx="2.5" fill="#333" />
-                    <!-- nose -->
-                    <ellipse cx="80" cy="112" rx="7" ry="5.5" fill="#f5a623" />
-                    <!-- mouth -->
-                    <path d="M 64 126 Q 80 142 96 126" stroke="#333" stroke-width="3.5" fill="none"
-                        stroke-linecap="round" />
-                    <!-- cheeks -->
-                    <circle cx="50" cy="116" r="10" fill="#ffaaaa" opacity=".5" />
-                    <circle cx="110" cy="116" r="10" fill="#ffaaaa" opacity=".5" />
-                    <!-- ears -->
-                    <ellipse cx="34" cy="110" rx="9" ry="11" fill="#ffcc44" />
-                    <ellipse cx="126" cy="110" rx="9" ry="11" fill="#ffcc44" />
-                    <!-- body -->
-                    <rect x="46" y="152" width="68" height="50" rx="12" fill="#ff3333" />
-                    <text x="80" y="184" text-anchor="middle" font-size="18" fill="#fff" font-weight="bold">★</text>
-                    <!-- pants -->
-                    <rect x="48" y="196" width="28" height="24" rx="8" fill="#3355ff" />
-                    <rect x="84" y="196" width="28" height="24" rx="8" fill="#3355ff" />
-                </svg>
-            </div>
-            <h1>🎀 Surprise! 🎀</h1>
-            <span class="big-emoji">🦄🎂🌸</span>
-            <p>Are you ready for<br />the Birthday Surprise? 🎉</p>
-            <div class="btn-row">
-                <button class="btn-yes" onclick="goToCake()">Yes! 🎉</button>
-                <button class="btn-no" id="noBtn" onmouseover="escapeNo(this)" onclick="escapeNo(this)">No 😅</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ══════════════════ PAGE 2 — GIANT CAKE ══════════════════ -->
-    <div class="page hidden" id="p2">
-
-        <div class="big-cake-wrap" id="cakeWrap" onclick="blowCandles()">
-            <svg id="cakeSvg" viewBox="0 0 320 380" xmlns="http://www.w3.org/2000/svg">
-
-                <!-- Plate -->
-                <ellipse cx="160" cy="360" rx="140" ry="18" fill="#f8c8dd" stroke="#e096bb" stroke-width="2" />
-
-                <!-- BOTTOM TIER -->
-                <rect x="30" y="255" width="260" height="105" rx="20" fill="#ff94c2" />
-                <rect x="30" y="255" width="260" height="28" rx="12" fill="#ff69b4" />
-                <!-- Frosting drips bottom -->
-                <path
-                    d="M30 255 Q50 240 70 255 Q90 240 110 255 Q130 240 150 255 Q170 240 190 255 Q210 240 230 255 Q250 240 270 255 Q290 240 290 255"
-                    fill="none" stroke="#fff" stroke-width="6" opacity=".55" />
-                <!-- Decorations bottom tier -->
-                <circle cx="80" cy="295" r="8" fill="#fff" opacity=".4" />
-                <circle cx="160" cy="305" r="8" fill="#fff" opacity=".4" />
-                <circle cx="240" cy="295" r="8" fill="#fff" opacity=".4" />
-                <text x="60" y="340" font-size="18">🌸</text>
-                <text x="130" y="345" font-size="18">💖</text>
-                <text x="210" y="340" font-size="18">🌸</text>
-                <text x="255" y="345" font-size="14">⭐</text>
-
-                <!-- MIDDLE TIER -->
-                <rect x="55" y="165" width="210" height="95" rx="16" fill="#ffb3d9" />
-                <rect x="55" y="165" width="210" height="24" rx="10" fill="#ff94c2" />
-                <path
-                    d="M55 165 Q75 152 95 165 Q115 152 135 165 Q155 152 175 165 Q195 152 215 165 Q235 152 255 165 Q265 152 265 165"
-                    fill="none" stroke="#fff" stroke-width="5" opacity=".55" />
-                <text x="100" y="230" font-size="16">✨</text>
-                <text x="155" y="225" font-size="16">🎀</text>
-                <text x="210" y="230" font-size="16">✨</text>
-
-                <!-- TOP TIER -->
-                <rect x="85" y="100" width="150" height="70" rx="14" fill="#ffd6ec" />
-                <rect x="85" y="100" width="150" height="20" rx="8" fill="#ffb3d9" />
-                <path d="M85 100 Q100 89 115 100 Q130 89 145 100 Q160 89 175 100 Q190 89 205 100 Q215 89 235 100"
-                    fill="none" stroke="#fff" stroke-width="4" opacity=".55" />
-                <text x="148" y="150" text-anchor="middle" font-size="14">🦄</text>
-
-                <!-- CANDLES -->
-                <!-- Candle 1 -->
-                <rect x="100" y="64" width="14" height="40" rx="5" fill="#ff69b4" />
-                <rect x="100" y="64" width="14" height="10" rx="3" fill="#ff3a9f" />
-                <!-- Flame 1 -->
-                <g id="flame1" class="flame">
-                    <ellipse cx="107" cy="60" rx="7" ry="12" fill="#ffee58" opacity=".95" />
-                    <ellipse cx="107" cy="57" rx="4" ry="7" fill="#fff176" />
-                    <ellipse cx="107" cy="62" rx="3" ry="4" fill="#ffb300" />
+        <div class="gift-box" id="giftBox">
+            <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" width="180" height="180">
+                <!-- shadow -->
+                <ellipse cx="80" cy="158" rx="55" ry="8" fill="rgba(0,0,0,.15)" />
+                <!-- body -->
+                <g class="gift-body">
+                    <rect x="20" y="80" width="120" height="75" rx="8" fill="#ff3a9f" />
+                    <rect x="20" y="80" width="120" height="75" rx="8" fill="url(#bodyStripe)" opacity=".3" />
+                    <!-- ribbon vertical -->
+                    <rect x="70" y="80" width="20" height="75" fill="#fff" opacity=".35" />
+                    <!-- bow knot -->
+                    <circle cx="80" cy="80" r="10" fill="#fff" opacity=".5" />
                 </g>
-                <text id="smoke1" class="smoke" x="100" y="60" font-size="16" style="display:none;">💨</text>
-
-                <!-- Candle 2 -->
-                <rect x="133" y="55" width="14" height="50" rx="5" fill="#b39ddb" />
-                <rect x="133" y="55" width="14" height="10" rx="3" fill="#9575cd" />
-                <!-- Flame 2 -->
-                <g id="flame2" class="flame" style="animation-delay:.07s">
-                    <ellipse cx="140" cy="51" rx="7" ry="12" fill="#ffee58" opacity=".95" />
-                    <ellipse cx="140" cy="48" rx="4" ry="7" fill="#fff176" />
-                    <ellipse cx="140" cy="53" rx="3" ry="4" fill="#ffb300" />
+                <!-- lid -->
+                <g class="gift-lid">
+                    <rect x="14" y="56" width="132" height="30" rx="8" fill="#ff69b4" />
+                    <rect x="14" y="56" width="132" height="30" rx="8" fill="url(#lidStripe)" opacity=".3" />
+                    <!-- bow left loop -->
+                    <ellipse cx="58" cy="50" rx="22" ry="13" fill="#ffb3d9" transform="rotate(-30 58 50)" />
+                    <!-- bow right loop -->
+                    <ellipse cx="102" cy="50" rx="22" ry="13" fill="#ffb3d9" transform="rotate(30 102 50)" />
+                    <!-- ribbon vertical on lid -->
+                    <rect x="70" y="56" width="20" height="30" fill="#fff" opacity=".35" />
+                    <!-- bow center knot -->
+                    <circle cx="80" cy="56" r="12" fill="#fff" />
+                    <circle cx="80" cy="56" r="7" fill="#ff3a9f" />
                 </g>
-                <text id="smoke2" class="smoke" x="133" y="51" font-size="16" style="display:none;">💨</text>
-
-                <!-- Candle 3 -->
-                <rect x="166" y="60" width="14" height="45" rx="5" fill="#80deea" />
-                <rect x="166" y="60" width="14" height="10" rx="3" fill="#26c6da" />
-                <!-- Flame 3 -->
-                <g id="flame3" class="flame" style="animation-delay:.14s">
-                    <ellipse cx="173" cy="56" rx="7" ry="12" fill="#ffee58" opacity=".95" />
-                    <ellipse cx="173" cy="53" rx="4" ry="7" fill="#fff176" />
-                    <ellipse cx="173" cy="58" rx="3" ry="4" fill="#ffb300" />
-                </g>
-                <text id="smoke3" class="smoke" x="166" y="56" font-size="16" style="display:none;">💨</text>
-
-                <!-- Candle 4 -->
-                <rect x="199" y="64" width="14" height="40" rx="5" fill="#a5d6a7" />
-                <rect x="199" y="64" width="14" height="10" rx="3" fill="#66bb6a" />
-                <!-- Flame 4 -->
-                <g id="flame4" class="flame" style="animation-delay:.21s">
-                    <ellipse cx="206" cy="60" rx="7" ry="12" fill="#ffee58" opacity=".95" />
-                    <ellipse cx="206" cy="57" rx="4" ry="7" fill="#fff176" />
-                    <ellipse cx="206" cy="62" rx="3" ry="4" fill="#ffb300" />
-                </g>
-                <text id="smoke4" class="smoke" x="199" y="60" font-size="16" style="display:none;">💨</text>
-
-                <!-- Stars -->
-                <text x="35" y="290" font-size="22" opacity=".5">⭐</text>
-                <text x="272" y="285" font-size="22" opacity=".5">⭐</text>
-                <text x="25" y="180" font-size="16" opacity=".4">🌟</text>
-                <text x="278" y="185" font-size="16" opacity=".4">🌟</text>
+                <defs>
+                    <pattern id="bodyStripe" patternUnits="userSpaceOnUse" width="20" height="20">
+                        <line x1="0" y1="20" x2="20" y2="0" stroke="#fff" stroke-width="2" />
+                    </pattern>
+                    <pattern id="lidStripe" patternUnits="userSpaceOnUse" width="20" height="20">
+                        <line x1="0" y1="20" x2="20" y2="0" stroke="#fff" stroke-width="2" />
+                    </pattern>
+                </defs>
             </svg>
         </div>
+        <p class="gift-hint" id="giftHint">✨ Tap to open ✨</p>
+    </div>
+</div>
 
-        <div class="blow-hint" id="blowHint">🕯️ Click the cake to blow the candles! 🎶</div>
+<!-- FIREWORKS CANVAS -->
+<canvas id="fireworksCanvas"></canvas>
+
+<!-- AURORA BACKGROUND CANVAS -->
+<canvas class="aurora-canvas" id="auroraCanvas"></canvas>
+
+<!-- CUSTOM CURSOR -->
+
+
+<!-- SCROLL PROGRESS -->
+<div id="scrollProgress"></div>
+
+<!-- CONFETTI CONTAINER -->
+<div class="confetti" id="confetti"></div>
+
+<!-- FIREWORKS BACKGROUND OVERLAY -->
+<div class="fireworks-bg-overlay" id="fireworksBgOverlay"></div>
+
+<!-- EASTER EGG OVERLAY -->
+<div id="easterEgg">
+    <h2>🦕 You Found All Our Memories! 🦕</h2>
+    <p>Every single photo clicked… that’s dedication! Just like how you’ve been there for every single moment of my
+        life. Thank you for being my person, always. 💖✨</p>
+    <button class="egg-close" id="eggClose">🌸 Close</button>
+</div>
+
+<!-- SPARKLE BG (page3) -->
+<div class="sparkle-bg" id="sparkleBg"></div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+    <div class="lb-card" style="position:relative;">
+        <!-- Prev arrow -->
+        <div class="lb-nav lb-prev" id="lbPrev">&#8592;</div>
+        <!-- Next arrow -->
+        <div class="lb-nav lb-next" id="lbNext">&#8594;</div>
+        <!-- Photo counter -->
+        <div class="lb-counter" id="lbCounter"></div>
+        <div class="lb-left">
+            <img class="lb-img" id="lbImg" src="" alt="Lightbox Image" />
+        </div>
+        <div class="lb-right">
+            <div class="lb-heading">📸 Our Memories</div>
+            <div class="lb-divider"></div>
+            <div class="lb-label" id="lbLabel"></div>
+            <div class="lb-caption" id="lbCaption">Write your memory here...</div>
+            <div class="lb-emoji-row">🌸💖✨🦄🌟</div>
+        </div>
+        <div class="lb-close" id="lbClose">✕</div>
+    </div>
+</div>
+
+<!-- MUSIC BAR -->
+<div class="music-bar" id="musicBar" style="display:none;">
+    <div class="bars">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+    </div>
+    <div class="song-ticker-wrap">
+        <span class="song-ticker">🎵 Happy Birthday To You &nbsp;&nbsp;&nbsp;🌸&nbsp;&nbsp;&nbsp; Happy Birthday To
+            You &nbsp;&nbsp;&nbsp;🎂&nbsp;&nbsp;&nbsp;</span>
+    </div>
+</div>
+
+<!-- ══════════════════ PAGE 1 — SURPRISE ══════════════════ -->
+<div class="page hidden" id="p1">
+    <div class="surprise-card">
+        <!-- Shinchan SVG -->
+        <div class="shinchan-top">
+            <svg viewBox="0 0 160 210" xmlns="http://www.w3.org/2000/svg">
+                <!-- party hat -->
+                <polygon points="80,5 52,62 108,62" fill="#ff69b4" stroke="#ffb3d9" stroke-width="1.5" />
+                <circle cx="80" cy="5" r="6" fill="#fff" />
+                <line x1="52" y1="62" x2="108" y2="62" stroke="#ffb3d9" stroke-width="2.5" />
+                <!-- head -->
+                <ellipse cx="80" cy="110" rx="46" ry="48" fill="#ffcc44" />
+                <!-- hair -->
+                <path d="M 38 100 Q 42 58 80 55 Q 118 58 122 100" fill="#333" />
+                <!-- eyes -->
+                <ellipse cx="64" cy="100" rx="9" ry="6" fill="#fff" />
+                <ellipse cx="96" cy="100" rx="9" ry="6" fill="#fff" />
+                <circle cx="66" cy="100" r="5" fill="#111" />
+                <circle cx="67.5" cy="98" r="2" fill="#fff" />
+                <circle cx="98" cy="100" r="5" fill="#111" />
+                <circle cx="99.5" cy="98" r="2" fill="#fff" />
+                <!-- brows -->
+                <rect x="55" y="87" width="18" height="5" rx="2.5" fill="#333" />
+                <rect x="87" y="87" width="18" height="5" rx="2.5" fill="#333" />
+                <!-- nose -->
+                <ellipse cx="80" cy="112" rx="7" ry="5.5" fill="#f5a623" />
+                <!-- mouth -->
+                <path d="M 64 126 Q 80 142 96 126" stroke="#333" stroke-width="3.5" fill="none"
+                    stroke-linecap="round" />
+                <!-- cheeks -->
+                <circle cx="50" cy="116" r="10" fill="#ffaaaa" opacity=".5" />
+                <circle cx="110" cy="116" r="10" fill="#ffaaaa" opacity=".5" />
+                <!-- ears -->
+                <ellipse cx="34" cy="110" rx="9" ry="11" fill="#ffcc44" />
+                <ellipse cx="126" cy="110" rx="9" ry="11" fill="#ffcc44" />
+                <!-- body -->
+                <rect x="46" y="152" width="68" height="50" rx="12" fill="#ff3333" />
+                <text x="80" y="184" text-anchor="middle" font-size="18" fill="#fff" font-weight="bold">★</text>
+                <!-- pants -->
+                <rect x="48" y="196" width="28" height="24" rx="8" fill="#3355ff" />
+                <rect x="84" y="196" width="28" height="24" rx="8" fill="#3355ff" />
+            </svg>
+        </div>
+        <h1>🎀 Surprise! 🎀</h1>
+        <span class="big-emoji">🦄🎂🌸</span>
+        <p>Are you ready for<br />the Birthday Surprise? 🎉</p>
+        <div class="btn-row">
+            <button class="btn-yes" id="yesBtn">Yes! 🎉</button>
+            <button class="btn-no" id="noBtn">No 😅</button>
+        </div>
+    </div>
+</div>
+
+<!-- ══════════════════ PAGE 2 — GIANT CAKE ══════════════════ -->
+<div class="page hidden" id="p2">
+
+    <!-- Mic meter -->
+    <div id="micMeter">
+        🎤 Blow!
+        <div class="mic-bar-wrap">
+            <div class="mic-bar-fill" id="micBarFill"></div>
+        </div>
     </div>
 
-    <!-- ══════════════════ HB ANIMATION OVERLAY ══════════════════ -->
-    <div id="hbOverlay">
-        <div class="hb-letters" id="hbLetters"></div>
-        <div class="hb-emoji-row" id="hbEmojiRow">🎉🦄🌸💖🎂🌟🎊</div>
+    <div class="big-cake-wrap" id="cakeWrap">
+        <svg id="cakeSvg" viewBox="0 0 320 380" xmlns="http://www.w3.org/2000/svg">
+
+            <!-- Plate -->
+            <ellipse cx="160" cy="360" rx="140" ry="18" fill="#f8c8dd" stroke="#e096bb" stroke-width="2" />
+
+            <!-- BOTTOM TIER -->
+            <rect x="30" y="255" width="260" height="105" rx="20" fill="#ff94c2" />
+            <rect x="30" y="255" width="260" height="28" rx="12" fill="#ff69b4" />
+            <!-- Frosting drips bottom -->
+            <path
+                d="M30 255 Q50 240 70 255 Q90 240 110 255 Q130 240 150 255 Q170 240 190 255 Q210 240 230 255 Q250 240 270 255 Q290 240 290 255"
+                fill="none" stroke="#fff" stroke-width="6" opacity=".55" />
+            <!-- Decorations bottom tier -->
+            <circle cx="80" cy="295" r="8" fill="#fff" opacity=".4" />
+            <circle cx="160" cy="305" r="8" fill="#fff" opacity=".4" />
+            <circle cx="240" cy="295" r="8" fill="#fff" opacity=".4" />
+            <text x="60" y="340" font-size="18">🌸</text>
+            <text x="130" y="345" font-size="18">💖</text>
+            <text x="210" y="340" font-size="18">🌸</text>
+            <text x="255" y="345" font-size="14">⭐</text>
+
+            <!-- MIDDLE TIER -->
+            <rect x="55" y="165" width="210" height="95" rx="16" fill="#ffb3d9" />
+            <rect x="55" y="165" width="210" height="24" rx="10" fill="#ff94c2" />
+            <path
+                d="M55 165 Q75 152 95 165 Q115 152 135 165 Q155 152 175 165 Q195 152 215 165 Q235 152 255 165 Q265 152 265 165"
+                fill="none" stroke="#fff" stroke-width="5" opacity=".55" />
+            <text x="100" y="230" font-size="16">✨</text>
+            <text x="155" y="225" font-size="16">🎀</text>
+            <text x="210" y="230" font-size="16">✨</text>
+
+            <!-- TOP TIER -->
+            <rect x="85" y="100" width="150" height="70" rx="14" fill="#ffd6ec" />
+            <rect x="85" y="100" width="150" height="20" rx="8" fill="#ffb3d9" />
+            <path d="M85 100 Q100 89 115 100 Q130 89 145 100 Q160 89 175 100 Q190 89 205 100 Q215 89 235 100"
+                fill="none" stroke="#fff" stroke-width="4" opacity=".55" />
+            <text x="148" y="150" text-anchor="middle" font-size="14">🦄</text>
+
+            <!-- CANDLES -->
+            <!-- Candle 1 -->
+            <rect x="100" y="64" width="14" height="40" rx="5" fill="#ff69b4" />
+            <rect x="100" y="64" width="14" height="10" rx="3" fill="#ff3a9f" />
+            <!-- Flame 1 -->
+            <g id="flame1" class="flame">
+                <ellipse cx="107" cy="60" rx="7" ry="12" fill="#ffee58" opacity=".95" />
+                <ellipse cx="107" cy="57" rx="4" ry="7" fill="#fff176" />
+                <ellipse cx="107" cy="62" rx="3" ry="4" fill="#ffb300" />
+            </g>
+            <text id="smoke1" class="smoke" x="100" y="60" font-size="16" style="display:none;">💨</text>
+
+            <!-- Candle 2 -->
+            <rect x="133" y="55" width="14" height="50" rx="5" fill="#b39ddb" />
+            <rect x="133" y="55" width="14" height="10" rx="3" fill="#9575cd" />
+            <!-- Flame 2 -->
+            <g id="flame2" class="flame" style="animation-delay:.07s">
+                <ellipse cx="140" cy="51" rx="7" ry="12" fill="#ffee58" opacity=".95" />
+                <ellipse cx="140" cy="48" rx="4" ry="7" fill="#fff176" />
+                <ellipse cx="140" cy="53" rx="3" ry="4" fill="#ffb300" />
+            </g>
+            <text id="smoke2" class="smoke" x="133" y="51" font-size="16" style="display:none;">💨</text>
+
+            <!-- Candle 3 -->
+            <rect x="166" y="60" width="14" height="45" rx="5" fill="#80deea" />
+            <rect x="166" y="60" width="14" height="10" rx="3" fill="#26c6da" />
+            <!-- Flame 3 -->
+            <g id="flame3" class="flame" style="animation-delay:.14s">
+                <ellipse cx="173" cy="56" rx="7" ry="12" fill="#ffee58" opacity=".95" />
+                <ellipse cx="173" cy="53" rx="4" ry="7" fill="#fff176" />
+                <ellipse cx="173" cy="58" rx="3" ry="4" fill="#ffb300" />
+            </g>
+            <text id="smoke3" class="smoke" x="166" y="56" font-size="16" style="display:none;">💨</text>
+
+            <!-- Candle 4 -->
+            <rect x="199" y="64" width="14" height="40" rx="5" fill="#a5d6a7" />
+            <rect x="199" y="64" width="14" height="10" rx="3" fill="#66bb6a" />
+            <!-- Flame 4 -->
+            <g id="flame4" class="flame" style="animation-delay:.21s">
+                <ellipse cx="206" cy="60" rx="7" ry="12" fill="#ffee58" opacity=".95" />
+                <ellipse cx="206" cy="57" rx="4" ry="7" fill="#fff176" />
+                <ellipse cx="206" cy="62" rx="3" ry="4" fill="#ffb300" />
+            </g>
+            <text id="smoke4" class="smoke" x="199" y="60" font-size="16" style="display:none;">💨</text>
+
+            <!-- Stars -->
+            <text x="35" y="290" font-size="22" opacity=".5">⭐</text>
+            <text x="272" y="285" font-size="22" opacity=".5">⭐</text>
+            <text x="25" y="180" font-size="16" opacity=".4">🌟</text>
+            <text x="278" y="185" font-size="16" opacity=".4">🌟</text>
+        </svg>
     </div>
 
-    <!-- ══════════════════ PAGE 3 — MAIN ══════════════════ -->
-    <div class="page hidden" id="p3"
-        style="position:relative;flex-direction:column;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;min-height:100vh;">
+    <div class="blow-hint" id="blowHint">🕯️ Click the cake to blow the candles! 🎶</div>
+</div>
+<!-- ══════════════════ HB ANIMATION OVERLAY ══════════════════ -->
+<div id="hbOverlay">
 
-        <!-- HEADER -->
-        <div class="main-header fade-up">
-            <h1 style="text-shadow: 0 4px 15px rgba(255,58,159,.4);">🎂 Happy Birthday! 🎂</h1>
-            <p>Wishing you the most magical day ever! 🌸✨</p>
-            <span class="emoji-strip" style="animation: iconBounce 3s infinite alternate;">🦄🎀🌟💖🎊🌸🎉</span>
+    <div class="hb-letters" id="hbLetters"></div>
+    <div class="hb-emoji-row" id="hbEmojiRow">🎉🦄🌸💖🎂🌟🎊</div>
+</div>
+<!-- ══════════════════ PAGE 3 — MAIN ══════════════════ -->
+<div class="page hidden" id="p3"
+    style="position:relative;flex-direction:column;justify-content:flex-start;overflow-y:auto;overflow-x:hidden;min-height:100vh;">
+
+    <!-- HEADER -->
+    <div class="main-header fade-up">
+        <h1 id="mainHeader" style="text-shadow: 0 4px 15px rgba(255,58,159,.4);">🎂 Happy Birthday! 🎂</h1>
+        <p>Wishing you the most magical day ever! 🌸✨</p>
+        <span class="emoji-strip" style="animation: iconBounce 3s infinite alternate;">🦄🎀🌟💖🎊🌸🎉</span>
+    </div>
+
+    <!-- GRID LAYOUT FOR POLAROIDS & MESSAGE -->
+    <div class="main-content-grid">
+
+        <!-- 📸 SCATTERED POLAROIDS - randomly placed across page -->
+        <div class="scatter-container">
+            <!-- 🌌 Constellation Canvas -->
+            <canvas id="constellationCanvas"></canvas>
+
+
+
+
+            <div class="scatter-pol"
+                style="top:0%; left:2%; --rot:rotate(-12deg); animation:floatA 5s ease-in-out infinite;"
+                data-caption="A Day u born 20 APRIL 2006 💫">
+                <div class="polaroid">
+                    <div class="pol-inner"><img src="1.jpeg" class="img-fill" alt="Beautiful Soul" /></div>
+                    <div class="pol-label">Beautiful Soul</div>
+                </div>
+            </div>
+
+            <div class="scatter-pol"
+                style="top:1%; left:38%; --rot:rotate(8deg); animation:floatB 6s ease-in-out infinite -.5s;"
+                data-caption="Every moment with you feels like a fairy tale ✨">
+                <div class="polaroid">
+                    <div class="pol-inner"><img src="2.jpeg" class="img-fill" alt="Pure Magic" /></div>
+                    <div class="pol-label">Pure Magic</div>
+                </div>
+            </div>
+
+            <div class="scatter-pol"
+                style="top:2%; left:70%; --rot:rotate(-5deg); animation:floatC 4.5s ease-in-out infinite -1s;"
+                data-caption="These memories are my favorite treasure 🌸">
+                <div class="polaroid">
+                    <div class="pol-inner"><img src="3.jpeg" class="img-fill" alt="Sweet Memories" /></div>
+                    <div class="pol-label">Sweet Memories</div>
+                </div>
+            </div>
+
+            <div class="scatter-pol"
+                style="top:17%; left:12%; --rot:rotate(14deg); animation:floatA 5.5s ease-in-out infinite -2s;"
+                data-caption="Sending you all the love in the world 💕">
+                <div class="polaroid">
+                    <div class="pol-inner pol-full"><img src="4.jpeg" class="img-fill" alt="With Love" /></div>
+                    <div class="pol-label">With Love 💕</div>
+                </div>
+            </div>
+
+            <div class="scatter-pol"
+                style="top:16%; left:52%; --rot:rotate(-9deg); animation:floatB 4s ease-in-out infinite -3s;"
+                data-caption="You shine brighter than all the stars combined 🌟">
+                <div class="polaroid">
+                    <div class="pol-inner"><img src="5.jpeg" class="img-fill" alt="You Shine" /></div>
+                    <div class="pol-label">You Shine! ✨</div>
+                </div>
+            </div>
+
+            <div class="scatter-pol"
+                style="top:19%; left:78%; --rot:rotate(6deg); animation:floatC 6.5s ease-in-out infinite -1.5s;"
+                data-caption="Today is YOUR day — let's make it unforgettable 🎉">
+                <div class="polaroid">
+                    <div class="pol-inner"><img src="6.jpeg" class="img-fill" alt="Celebrate" /></div>
+                    <div class="pol-label">Celebrate! 🎉</div>
+                </div>
+            </div>
+
+            <div class="scatter-pol"
+                style="top:34%; left:0%; --rot:rotate(-7deg); animation:floatA 5s ease-in-out infinite -4s;"
+                data-caption="Keep dreaming big, the world is yours 🦋">
+                <div class="polaroid">
+                    <div class="pol-inner pol-full"><img src="7.jpeg" class="img-fill" alt="Dreamer" /></div>
+                    <div class="pol-label">Dreamer ✨</div>
+                </div>
+            </div>
+
+            <div class="scatter-pol"
+                style="top:33%; left:35%; --rot:rotate(11deg); animation:floatB 5.8s ease-in-out infinite -2.5s;"
+                data-caption="Grateful for every laugh we've shared 💖">
+                <div class="polaroid">
+                    <div class="pol-inner"><img src="8.jpeg" class="img-fill" alt="Bestie Goals" /></div>
+                    <div class="pol-label">Bestie Goals 💖</div>
+                </div>
+            </div>
+
+            <div class="scatter-pol"
+                style="top:35%; left:65%; --rot:rotate(-10deg); animation:floatC 4.2s ease-in-out infinite -3.5s;"
+                data-caption="The fun never stops when you're around 🎈">
+                <div class="polaroid">
+                    <div class="pol-inner pol-full"><img src="9.jpeg" class="img-fill" alt="Fun Times" /></div>
+                    <div class="pol-label">Fun Times 🎈</div>
+                </div>
+            </div>
+
+            <div class="scatter-pol"
+                style="top:51%; left:15%; --rot:rotate(13deg); animation:floatA 6s ease-in-out infinite -1s;"
+                data-caption="Some bonds are simply forever 💗">
+                <div class="polaroid">
+                    <div class="pol-inner"><img src="10.jpeg" class="img-fill" alt="Forever" /></div>
+                    <div class="pol-label">Forever 💖</div>
+                </div>
+            </div>
+
+            <div class="scatter-pol"
+                style="top:50%; left:50%; --rot:rotate(-8deg); animation:floatB 5.2s ease-in-out infinite -4.5s;"
+                data-caption="You sparkle more than you'll ever know ⭐">
+                <div class="polaroid">
+                    <div class="pol-inner"><img src="11.jpeg" class="img-fill" alt="Sparkling" /></div>
+                    <div class="pol-label">Sparkling ⭐</div>
+                </div>
+            </div>
+
+            <div class="scatter-pol"
+                style="top:52%; left:76%; --rot:rotate(7deg); animation:floatC 5.5s ease-in-out infinite -2s;"
+                data-caption="You are my sunshine on a cloudy day 🌻">
+                <div class="polaroid">
+                    <div class="pol-inner pol-full"><img src="12.jpeg" class="img-fill" alt="Sunshine" /></div>
+                    <div class="pol-label">Sunshine 🌸</div>
+                </div>
+            </div>
+
+            <div class="scatter-pol"
+                style="top:68%; left:5%; --rot:rotate(-6deg); animation:floatA 4.8s ease-in-out infinite -3s;"
+                data-caption="Every moment with you is pure gold 🌟">
+                <div class="polaroid">
+                    <div class="pol-inner"><img src="13.jpeg" class="img-fill" alt="Golden" /></div>
+                    <div class="pol-label">Golden 🌟</div>
+                </div>
+            </div>
+
+            <div class="scatter-pol"
+                style="top:67%; left:40%; --rot:rotate(15deg); animation:floatB 6.2s ease-in-out infinite -5s;"
+                data-caption="You are more precious than words can say 💎">
+                <div class="polaroid">
+                    <div class="pol-inner pol-full"><img src="14.jpeg" class="img-fill" alt="Precious" /></div>
+                    <div class="pol-label">Precious 💗</div>
+                </div>
+            </div>
+
+            <div class="scatter-pol"
+                style="top:83%; left:8%; --rot:rotate(10deg); animation:floatB 5.3s ease-in-out infinite -2s;"
+                data-caption="You make ordinary days feel magical 🪄">
+                <div class="polaroid">
+                    <div class="pol-inner"><img src="16.jpeg" class="img-fill" alt="Magical" /></div>
+                    <div class="pol-label">Magical 🪄</div>
+                </div>
+            </div>
+
+            <div class="scatter-pol"
+                style="top:82%; left:42%; --rot:rotate(-13deg); animation:floatA 4.7s ease-in-out infinite -3.5s;"
+                data-caption="Together is my favorite place to be 💞">
+                <div class="polaroid">
+                    <div class="pol-inner pol-full"><img src="17.jpeg" class="img-fill" alt="Together" /></div>
+                    <div class="pol-label">Together 💞</div>
+                </div>
+            </div>
+
+            <div class="scatter-pol"
+                style="top:84%; left:70%; --rot:rotate(9deg); animation:floatC 5.8s ease-in-out infinite -1s;"
+                data-caption="My love for you is endless and unconditional 💝">
+                <div class="polaroid">
+                    <div class="pol-inner"><img src="18.jpeg" class="img-fill" alt="Endless Love" /></div>
+                    <div class="pol-label">Endless Love 💝</div>
+                </div>
+            </div>
+
+            <div class="scatter-pol"
+                style="top:69%; left:72%; --rot:rotate(-11deg); animation:floatC 5s ease-in-out infinite -1.5s;"
+                data-caption="Always and forever — that's a promise 🦄">
+                <div class="polaroid">
+                    <div class="pol-inner"><img src="15.jpeg" class="img-fill" alt="Always" /></div>
+                    <div class="pol-label">Always 🦄</div>
+                </div>
+            </div>
+
+            <div class="scatter-pol"
+                style="top:92%; left:38%; --rot:rotate(-8deg); animation:floatB 5.5s ease-in-out infinite -2.5s;"
+                data-caption="Forever yours, today and always 💌">
+                <div class="polaroid">
+                    <div class="pol-inner"><img src="19.jpeg" class="img-fill" alt="Forever Yours" /></div>
+                    <div class="pol-label">Forever Yours 💌</div>
+                </div>
+            </div>
+
+
         </div>
 
-        <!-- GRID LAYOUT FOR POLAROIDS & MESSAGE -->
-        <div class="main-content-grid">
-
-            <!-- 📸 SCATTERED POLAROIDS - randomly placed across page -->
-            <div class="scatter-container">
 
 
-                <div class="scatter-pol"
-                    style="top:0%; left:2%; --rot:rotate(-12deg); animation:floatA 5s ease-in-out infinite;"
-                    onclick="openLightbox('1.jpeg','Beautiful Soul','A Day u born 20 APRIL 2006 💫')">
-                    <div class="polaroid">
-                        <div class="pol-inner"><img src="1.jpeg" class="img-fill" alt="Beautiful Soul" /></div>
-                        <div class="pol-label">Beautiful Soul</div>
-                    </div>
-                </div>
-
-                <div class="scatter-pol"
-                    style="top:1%; left:38%; --rot:rotate(8deg); animation:floatB 6s ease-in-out infinite -.5s;"
-                    onclick="openLightbox('2.jpeg','Pure Magic','Every moment with you feels like a fairy tale ✨')">
-                    <div class="polaroid">
-                        <div class="pol-inner"><img src="2.jpeg" class="img-fill" alt="Pure Magic" /></div>
-                        <div class="pol-label">Pure Magic</div>
-                    </div>
-                </div>
-
-                <div class="scatter-pol"
-                    style="top:2%; left:70%; --rot:rotate(-5deg); animation:floatC 4.5s ease-in-out infinite -1s;"
-                    onclick="openLightbox('3.jpeg','Sweet Memories','These memories are my favorite treasure 🌸')">
-                    <div class="polaroid">
-                        <div class="pol-inner"><img src="3.jpeg" class="img-fill" alt="Sweet Memories" /></div>
-                        <div class="pol-label">Sweet Memories</div>
-                    </div>
-                </div>
-
-                <div class="scatter-pol"
-                    style="top:17%; left:12%; --rot:rotate(14deg); animation:floatA 5.5s ease-in-out infinite -2s;"
-                    onclick="openLightbox('4.jpeg','With Love','Sending you all the love in the world 💕')">
-                    <div class="polaroid">
-                        <div class="pol-inner pol-full"><img src="4.jpeg" class="img-fill" alt="With Love" /></div>
-                        <div class="pol-label">With Love 💕</div>
-                    </div>
-                </div>
-
-                <div class="scatter-pol"
-                    style="top:16%; left:52%; --rot:rotate(-9deg); animation:floatB 4s ease-in-out infinite -3s;"
-                    onclick="openLightbox('5.jpeg','You Shine','You shine brighter than all the stars combined 🌟')">
-                    <div class="polaroid">
-                        <div class="pol-inner"><img src="5.jpeg" class="img-fill" alt="You Shine" /></div>
-                        <div class="pol-label">You Shine! ✨</div>
-                    </div>
-                </div>
-
-                <div class="scatter-pol"
-                    style="top:19%; left:78%; --rot:rotate(6deg); animation:floatC 6.5s ease-in-out infinite -1.5s;"
-                    onclick="openLightbox('6.jpeg','Celebrate!','Today is YOUR day — let\'s make it unforgettable 🎉')">
-                    <div class="polaroid">
-                        <div class="pol-inner"><img src="6.jpeg" class="img-fill" alt="Celebrate" /></div>
-                        <div class="pol-label">Celebrate! 🎉</div>
-                    </div>
-                </div>
-
-                <div class="scatter-pol"
-                    style="top:34%; left:0%; --rot:rotate(-7deg); animation:floatA 5s ease-in-out infinite -4s;"
-                    onclick="openLightbox('7.jpeg','Dreamer','Keep dreaming big, the world is yours 🦋')">
-                    <div class="polaroid">
-                        <div class="pol-inner pol-full"><img src="7.jpeg" class="img-fill" alt="Dreamer" /></div>
-                        <div class="pol-label">Dreamer ✨</div>
-                    </div>
-                </div>
-
-                <div class="scatter-pol"
-                    style="top:33%; left:35%; --rot:rotate(11deg); animation:floatB 5.8s ease-in-out infinite -2.5s;"
-                    onclick="openLightbox('8.jpeg','Bestie Goals','Grateful for every laugh we\'ve shared 💖')">
-                    <div class="polaroid">
-                        <div class="pol-inner"><img src="8.jpeg" class="img-fill" alt="Bestie Goals" /></div>
-                        <div class="pol-label">Bestie Goals 💖</div>
-                    </div>
-                </div>
-
-                <div class="scatter-pol"
-                    style="top:35%; left:65%; --rot:rotate(-10deg); animation:floatC 4.2s ease-in-out infinite -3.5s;"
-                    onclick="openLightbox('9.jpeg','Fun Times','The fun never stops when you\'re around 🎈')">
-                    <div class="polaroid">
-                        <div class="pol-inner pol-full"><img src="9.jpeg" class="img-fill" alt="Fun Times" /></div>
-                        <div class="pol-label">Fun Times 🎈</div>
-                    </div>
-                </div>
-
-                <div class="scatter-pol"
-                    style="top:51%; left:15%; --rot:rotate(13deg); animation:floatA 6s ease-in-out infinite -1s;"
-                    onclick="openLightbox('10.jpeg','Forever','Some bonds are simply forever 💗')">
-                    <div class="polaroid">
-                        <div class="pol-inner"><img src="10.jpeg" class="img-fill" alt="Forever" /></div>
-                        <div class="pol-label">Forever 💖</div>
-                    </div>
-                </div>
-
-                <div class="scatter-pol"
-                    style="top:50%; left:50%; --rot:rotate(-8deg); animation:floatB 5.2s ease-in-out infinite -4.5s;"
-                    onclick="openLightbox('11.jpeg','Sparkling','You sparkle more than you\'ll ever know ⭐')">
-                    <div class="polaroid">
-                        <div class="pol-inner"><img src="11.jpeg" class="img-fill" alt="Sparkling" /></div>
-                        <div class="pol-label">Sparkling ⭐</div>
-                    </div>
-                </div>
-
-                <div class="scatter-pol"
-                    style="top:52%; left:76%; --rot:rotate(7deg); animation:floatC 5.5s ease-in-out infinite -2s;"
-                    onclick="openLightbox('12.jpeg','Sunshine','You are my sunshine on a cloudy day 🌻')">
-                    <div class="polaroid">
-                        <div class="pol-inner pol-full"><img src="12.jpeg" class="img-fill" alt="Sunshine" /></div>
-                        <div class="pol-label">Sunshine 🌸</div>
-                    </div>
-                </div>
-
-                <div class="scatter-pol"
-                    style="top:68%; left:5%; --rot:rotate(-6deg); animation:floatA 4.8s ease-in-out infinite -3s;"
-                    onclick="openLightbox('13.jpeg','Golden','Every moment with you is pure gold 🌟')">
-                    <div class="polaroid">
-                        <div class="pol-inner"><img src="13.jpeg" class="img-fill" alt="Golden" /></div>
-                        <div class="pol-label">Golden 🌟</div>
-                    </div>
-                </div>
-
-                <div class="scatter-pol"
-                    style="top:67%; left:40%; --rot:rotate(15deg); animation:floatB 6.2s ease-in-out infinite -5s;"
-                    onclick="openLightbox('14.jpeg','Precious','You are more precious than words can say 💎')">
-                    <div class="polaroid">
-                        <div class="pol-inner pol-full"><img src="14.jpeg" class="img-fill" alt="Precious" /></div>
-                        <div class="pol-label">Precious 💗</div>
-                    </div>
-                </div>
-
-                <div class="scatter-pol"
-                    style="top:83%; left:8%; --rot:rotate(10deg); animation:floatB 5.3s ease-in-out infinite -2s;"
-                    onclick="openLightbox('16.jpeg','Magical','You make ordinary days feel magical 🪄')">
-                    <div class="polaroid">
-                        <div class="pol-inner"><img src="16.jpeg" class="img-fill" alt="Magical" /></div>
-                        <div class="pol-label">Magical 🪄</div>
-                    </div>
-                </div>
-
-                <div class="scatter-pol"
-                    style="top:82%; left:42%; --rot:rotate(-13deg); animation:floatA 4.7s ease-in-out infinite -3.5s;"
-                    onclick="openLightbox('17.jpeg','Together','Together is my favorite place to be 💞')">
-                    <div class="polaroid">
-                        <div class="pol-inner pol-full"><img src="17.jpeg" class="img-fill" alt="Together" /></div>
-                        <div class="pol-label">Together 💞</div>
-                    </div>
-                </div>
-
-                <div class="scatter-pol"
-                    style="top:84%; left:70%; --rot:rotate(9deg); animation:floatC 5.8s ease-in-out infinite -1s;"
-                    onclick="openLightbox('18.jpeg','Endless Love','My love for you is endless and unconditional 💝')">
-                    <div class="polaroid">
-                        <div class="pol-inner"><img src="18.jpeg" class="img-fill" alt="Endless Love" /></div>
-                        <div class="pol-label">Endless Love 💝</div>
-                    </div>
-                </div>
-
-                <div class="scatter-pol"
-                    style="top:69%; left:72%; --rot:rotate(-11deg); animation:floatC 5s ease-in-out infinite -1.5s;"
-                    onclick="openLightbox('15.jpeg','Always','Always and forever — that\'s a promise 🦄')">
-                    <div class="polaroid">
-                        <div class="pol-inner"><img src="15.jpeg" class="img-fill" alt="Always" /></div>
-                        <div class="pol-label">Always 🦄</div>
-                    </div>
-                </div>
-
-                <div class="scatter-pol"
-                    style="top:92%; left:38%; --rot:rotate(-8deg); animation:floatB 5.5s ease-in-out infinite -2.5s;"
-                    onclick="openLightbox('19.jpeg','Forever Yours','Forever yours, today and always 💌')">
-                    <div class="polaroid">
-                        <div class="pol-inner"><img src="19.jpeg" class="img-fill" alt="Forever Yours" /></div>
-                        <div class="pol-label">Forever Yours 💌</div>
-                    </div>
-                </div>
-
-
+        <!-- 🎠 3D CAROUSEL SECTION -->
+        <div class="carousel-section fade-up">
+            <h2>✨ Memory Carousel ✨</h2>
+            <div class="carousel-container" id="carousel">
+                <!-- Items will be injected by JS -->
             </div>
+        </div>
 
-            <!-- CHARACTERS -->
-            <div class="chars-section fade-up">
-                <h2>🌟 Special Guests 🌟</h2>
-                <div class="chars-row">
+        <!-- CHARACTERS -->
 
-                    <!-- Shinchan 1 -->
-                    <div class="char-card fade-up" style="transition-delay: 0.1s;">
-                        <img src="shinchan.svg" alt="">
-                        <p>Shinchan 🎉</p>
-                    </div>
+        <div class="chars-section fade-up">
+            <h2>🌟 Special Guests 🌟</h2>
+            <div class="chars-row">
 
-                    <!-- Unicorn -->
-                    <div class="char-card fade-up" style="transition-delay: 0.2s;">
-                        <img src="unicorn.svg" alt="">
-                        <p>Unicorn 🦄</p>
-                    </div>
+                <!-- Shinchan 1 -->
+                <div class="char-card fade-up" style="transition-delay: 0.1s;">
+                    <img src="shinchan.svg" alt="">
+                    <p>Shinchan 🎉</p>
+                </div>
 
-                    <div class="char-card fade-up" style="transition-delay: 0.3s;">
-                        <img src="flower.svg" alt="">
-                        <p>Flowers for You</p>
+                <!-- Unicorn -->
+                <div class="char-card fade-up" style="transition-delay: 0.2s;">
+                    <img src="unicorn.svg" alt="">
+                    <p>Unicorn 🦄</p>
+                </div>
+
+                <div class="char-card fade-up" style="transition-delay: 0.3s;">
+                    <img src="flower.svg" alt="">
+                    <p>Flowers for You</p>
+                </div>
+                <div class="char-card fade-up" style="transition-delay: 0.4s;">
+                    <img src="bollons.svg" alt="">
+                    <p>Balloons!</p>
+                </div>
+                <div class="char-card fade-up" style="transition-delay: 0.5s;">
+                    <img src="cake.svg" alt="">
+                    <p>More Cake!</p>
+                </div>
+                <div class="char-card fade-up" style="transition-delay: 0.5s;">
+                    <img src="me.jpeg" alt="">
+                    <p>And Me!</p>
+                </div>
+            </div>
+        </div>
+
+    </div> <!-- END GRID -->
+
+    <!-- 🎫 THE SCRATCH CARD SPECIAL MESSAGE -->
+    <div class="scratch-reveal-section fade-up">
+        <h2 class="scratch-title">✨ A Golden Message For You ✨</h2>
+        <div class="scratch-card-wrap" id="scratchCard">
+            <div class="scratch-content">
+                <div class="msg-section unlocked" id="msgSection"
+                    style="margin:0; box-shadow:none; opacity:1; transform:none; pointer-events:auto; background:transparent;">
+                    <div class="ribbon-left" id="ribbonLeft" style="display:none;"><span class="ribbon-bow">🎀</span>
                     </div>
-                    <div class="char-card fade-up" style="transition-delay: 0.4s;">
-                        <img src="bollons.svg" alt="">
-                        <p>Balloons!</p>
+                    <div class="ribbon-right" id="ribbonRight" style="display:none;"><span class="ribbon-bow2">🎀</span>
                     </div>
-                    <div class="char-card fade-up" style="transition-delay: 0.5s;">
-                        <img src="cake.svg" alt="">
-                        <p>More Cake!</p>
-                    </div>
-                    <div class="char-card fade-up" style="transition-delay: 0.5s;">
-                        <img src="me.jpeg" alt="">
-                        <p>And Me!</p>
+                    <h2>✍️ A Special Message</h2>
+                    <p id="typewriterMsg" style="font-size: 1.4rem; line-height: 1.8; text-align: left;"></p>
+                    <span class="typewriter-cursor" id="twCursor" style="display:none;"></span>
+                    <div class="msg-signature" id="msgSignature" style="display:none;">
+                        <ul style="list-style: none; padding: 0; margin: 0; text-align: left;">
+                            <li>-Yours</li>
+                            <li>vivek / keviv / vivo / viv</li>
+                            <li>Peter Parker / spider man</li>
+                            <li>chotta bheem 🫶</li>
+                        </ul>
+                        <div class="beating-heart-sig" id="heartSig">
+                            <div class="heart-pulse-main"></div>
+                            <div class="heart-secret-msg">Forever & Always ♾️</div>
+                        </div>
                     </div>
                 </div>
             </div>
-
-            <!-- MESSAGE (RIGHT ON DESKTOP) -->
-            <div class="msg-section fade-up" style="transition-delay: 0.3s;">
-                <h2>💌 A Special Message 💌</h2>
-                <p>
-                    Today is YOUR magical day, my best friend! 🌟
-                    Happy Birthday to the person who has been by my side for 8 beautiful years of friendship!
-                    <br><br>
-                    Our friendship is sweeter than cake 🎂,
-                    more colourful than a rainbow 🌈,
-                    and more magical than a unicorn 🦄✨.
-                    <br><br>
-
-                    Eight years ago, life gave me a best friend, and since then every day has been brighter, happier,
-                    and filled with unforgettable memories. From our endless conversations and inside jokes to the times
-                    we supported each other through everything, you have been my constant strength and happiness 💖.
-                    <br><br>
-
-                    You are my comfort zone — whenever I am with you, I feel safe, peaceful, and truly myself. You are
-                    the person I trust the most, the one who understands my silence, and the one who makes everything
-                    feel okay no matter what.
-                    <br><br>
-
-                    Thank you for standing by me, understanding me without words, and making even ordinary days feel
-                    special. A friendship like ours is rare, precious, and something I treasure every single day.
-                    <br><br>
-
-                    On your birthday, I wish you endless happiness, success in everything you dream of, good health, and
-                    a life filled with love, laughter, and beautiful moments 🎉✨.
-                    <br><br>
-
-                    May this year bring you new opportunities, exciting adventures, and all the joy your heart can hold.
-                    No matter where life takes us, our 8 years of friendship will always remain one of the most special
-                    gifts in my life.
-                    <br><br>
-
-                    I'm already waiting to meet you and celebrate together — because every moment with you becomes a
-                    beautiful memory 🤗
-                    <br><br>
-
-                    Enjoy your day with lots of love, laughter, surprises, and of course, plenty of cake 🎂🎈.
-                    <br><br>
-                    <b>Happy Birthday SHREYUUU, MY BEST BEST BEST BESTEST BESTIE ONE! Te amo so much and hope your day
-                        is the BEST DAY EVER! 💕</b>
-                </p>
-                <div class="msg-signature">
-                    <ul style="list-style: none; padding: 0; margin: 0;">
-                        <li>- Yours</li>
-                        <li>[Your Name]</li>
-                    </ul>
-                </div>
-            </div>
-
-        </div> <!-- END GRID -->
-
-        <div class="site-footer">Made with 💖 just for you! 🌸🦄🎂🎉</div>
+            <canvas id="scratchCanvas"></canvas>
+        </div>
+        <p class="scratch-hint">✨ Use your mouse to scratch and reveal the secret letter ✨</p>
     </div>
 
-    <script>
-        // ════════════════════════════════════════
-        //   AUDIO ENGINE — continuous loop
-        // ════════════════════════════════════════
-        let audioCtx = null;
-        let musicPlaying = false;
-        let scheduledNodes = [];
-        let loopTimeout = null;
 
-        const BPM = 108;
-        const BEAT = 60 / BPM;
 
-        // Happy Birthday notes (freq, beats)
-        const SONG = [
-            [392, .75], [392, .25], [440, 1], [392, 1], [523, 1], [494, 2],
-            [392, .75], [392, .25], [440, 1], [392, 1], [587, 1], [523, 2],
-            [392, .75], [392, .25], [784, 1], [659, 1], [523, 1], [494, 1], [440, 2],
-            [698, .75], [698, .25], [659, 1], [523, 1], [587, 1], [523, 2]
-        ];
+    <div class="site-footer">Made with 💖 just for you! 🌸🦄🎂🎉</div>
 
-        function getCtx() {
-            if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            if (audioCtx.state === 'suspended') audioCtx.resume();
-            return audioCtx;
-        }
+</div> <!-- END MAIN WRAPPER -->
 
-        function playSong() {
-            if (musicPlaying) return;
-            musicPlaying = true;
-            scheduleLoop();
-            document.getElementById('musicBar').style.display = 'flex';
-            document.getElementById('musicBar').classList.remove('paused');
-        }
+<!-- 🎵 MUSIC PLAYER CORNER (Bottom Left) -->
+<div class="music-corner-player" id="musicCornerBtn">
+    <div class="corner-vinyl-wrap">
+        <div class="corner-vinyl" id="cornerDisk">
+            <img src="19.jpeg" alt="Now Playing">
+            <div class="corner-hole"></div>
+        </div>
+    </div>
+    <div class="music-indicator">🎵</div>
+</div>
 
-        function scheduleLoop() {
-            if (!musicPlaying) return;
-            const ctx = getCtx();
-            let t = ctx.currentTime + 0.05;
-            scheduledNodes = [];
+<!-- 🎹 SONG SELECTOR OVERLAY -->
+<div class="song-selector-overlay" id="songsOverlay">
+    <div class="selector-card">
+        <h3>📀 Memory Music Hub</h3>
+        <p>Choose a melody for our moments...</p>
+        <div class="songs-grid">
+            <button class="song-btn" data-song="song 1.mp3">Song 1</button>
+            <button class="song-btn" data-song="song 2.mp3">Song 2</button>
+            <button class="song-btn" data-song="song 3.mp3">Song 3</button>
+            <button class="song-btn" data-song="song 4.mp3">Song 4</button>
+            <button class="song-btn" data-song="song 5.mp3">Song 5</button>
+            <button class="song-btn" data-song="song 6.mp3">Song 6</button>
+            <button class="song-btn" data-song="song 7.mp3">Song 7</button>
+            <button class="song-btn" data-song="song 8.mp3">Song 8</button>
+        </div>
+        <div class="selector-footer">
+            <button class="v-btn v-play" id="hubPauseBtn">⏸️ Pause</button>
+            <button class="selector-close" id="closeSelector">Close</button>
+        </div>
+    </div>
+</div>
 
-            SONG.forEach(([freq, beats]) => {
-                // Main tone
-                const osc = ctx.createOscillator();
-                const gain = ctx.createGain();
-                osc.type = 'sine';
-                osc.frequency.value = freq;
-                gain.gain.setValueAtTime(0, t);
-                gain.gain.linearRampToValueAtTime(0.3, t + 0.03);
-                gain.gain.exponentialRampToValueAtTime(0.001, t + beats * BEAT - 0.04);
-                osc.connect(gain); gain.connect(ctx.destination);
-                osc.start(t); osc.stop(t + beats * BEAT);
 
-                // Harmonic overtone
-                const osc2 = ctx.createOscillator();
-                const gain2 = ctx.createGain();
-                osc2.type = 'triangle';
-                osc2.frequency.value = freq * 2;
-                gain2.gain.setValueAtTime(0, t);
-                gain2.gain.linearRampToValueAtTime(0.06, t + 0.03);
-                gain2.gain.exponentialRampToValueAtTime(0.001, t + beats * BEAT - 0.04);
-                osc2.connect(gain2); gain2.connect(ctx.destination);
-                osc2.start(t); osc2.stop(t + beats * BEAT);
 
-                scheduledNodes.push(osc, osc2);
-                t += beats * BEAT;
-            });
 
-            // repeat
-            const totalDur = SONG.reduce((a, [, b]) => a + b * BEAT, 0) * 1000;
-            loopTimeout = setTimeout(scheduleLoop, totalDur - 100);
-        }
-
-        function toggleMusic() {
-            if (musicPlaying) {
-                musicPlaying = false;
-                clearTimeout(loopTimeout);
-                scheduledNodes.forEach(n => { try { n.stop(); } catch (e) { } });
-                scheduledNodes = [];
-                document.getElementById('musicBar').classList.add('paused');
-            } else {
-                playSong();
-                document.getElementById('musicBar').classList.remove('paused');
-            }
-        }
-
-        // ════════════════════════════════════════
-        //   CONFETTI
-        // ════════════════════════════════════════
-        function startConfetti() {
-            const colors = ['#ff69b4', '#ffb3d9', '#ff94c2', '#b39ddb', '#fff176', '#80deea', '#ff80ab', '#f48fb1'];
-            const cont = document.getElementById('confetti');
-            for (let i = 0; i < 80; i++) {
-                const c = document.createElement('div');
-                c.className = 'cf';
-                c.style.cssText = `left:${Math.random() * 100}vw;background:${colors[Math.floor(Math.random() * colors.length)]};width:${Math.random() * 10 + 5}px;height:${Math.random() * 10 + 5}px;animation-duration:${Math.random() * 5 + 4}s;animation-delay:${Math.random() * 6}s;border-radius:${Math.random() > .5 ? '50%' : '2px'}`;
-                cont.appendChild(c);
-            }
-        }
-
-        // ════════════════════════════════════════
-        //   SPARKLE BG (page 3)
-        // ════════════════════════════════════════
-        function initSparkleBg() {
-            const bg = document.getElementById('sparkleBg');
-            const items = ['✨', '🌸', '⭐', '💖', '🦋', '🌟'];
-            for (let i = 0; i < 18; i++) {
-                const s = document.createElement('div');
-                s.className = 'sp';
-                s.innerText = items[Math.floor(Math.random() * items.length)];
-                s.style.cssText = `left:${Math.random() * 100}%;animation-duration:${Math.random() * 12 + 10}s;animation-delay:${Math.random() * 10}s;font-size:${Math.random() * 1.2 + .8}rem;`;
-                bg.appendChild(s);
-            }
-        }
-
-        // ════════════════════════════════════════
-        //   PAGE TRANSITIONS
-        // ════════════════════════════════════════
-        function goToCake() {
-            document.getElementById('p1').classList.add('hidden');
-            setTimeout(() => {
-                document.getElementById('p1').classList.add('gone');
-                document.getElementById('p2').classList.remove('hidden');
-                playSong();
-                // Show blow hint after 1.5s
-                setTimeout(() => {
-                    document.getElementById('blowHint').classList.add('show');
-                }, 1500);
-            }, 800);
-        }
-
-        let candlesBlown = false;
-        function blowCandles() {
-            if (candlesBlown) return;
-            candlesBlown = true;
-            document.getElementById('blowHint').style.opacity = '0';
-
-            // Blow each flame with stagger
-            [1, 2, 3, 4].forEach((n, i) => {
-                setTimeout(() => {
-                    const fl = document.getElementById('flame' + n);
-                    const sm = document.getElementById('smoke' + n);
-                    fl.classList.add('blown');
-                    sm.style.display = 'block';
-                    sm.classList.add('smoke');
-                    spawnBurst(window.innerWidth / 2 + (n - 2.5) * 40, window.innerHeight * 0.38);
-                }, i * 180);
-            });
-
-            // After all blown → show HB animation overlay
-            setTimeout(() => {
-                document.getElementById('p2').classList.add('hidden');
-                setTimeout(() => {
-                    document.getElementById('p2').classList.add('gone');
-                    showHBAnimation();
-                }, 800);
-            }, 1000);
-        }
-
-        // ════════════════════════════════════════
-        //   HB ANIMATION
-        // ════════════════════════════════════════
-        function showHBAnimation() {
-            const overlay = document.getElementById('hbOverlay');
-            const lettersEl = document.getElementById('hbLetters');
-            const emojiRow = document.getElementById('hbEmojiRow');
-
-            // Build floating hearts in overlay
-            const floaters = ['💖', '🌸', '⭐', '✨', '🦄', '🎉', '💫', '🎀'];
-            for (let i = 0; i < 20; i++) {
-                const f = document.createElement('div');
-                f.className = 'hb-float';
-                f.innerText = floaters[Math.floor(Math.random() * floaters.length)];
-                f.style.cssText = `left:${Math.random() * 100}%;bottom:${-Math.random() * 20}%;animation-duration:${Math.random() * 6 + 5}s;animation-delay:${Math.random() * 4}s;font-size:${Math.random() * 1.5 + 1}rem;`;
-                overlay.appendChild(f);
-            }
-
-            // ── EDIT THESE TWO LINES TO CUSTOMISE ──
-            const LINES = [
-                'Happy Birthday To You!',  // Line 1
-                // 'SHREYUUU'     // Line 2 — change this to the person's name
-            ];
-            // ────────────────────────────────────────
-
-            lettersEl.innerHTML = '';
-            lettersEl.style.flexDirection = 'column';
-            lettersEl.style.gap = '12px';
-
-            let globalLetterIdx = 0;
-            let allLetterEls = [];
-
-            LINES.forEach(line => {
-                const rowDiv = document.createElement('div');
-                rowDiv.style.cssText = 'display:flex;flex-wrap:wrap;justify-content:center;gap:4px;';
-                [...line].forEach(ch => {
-                    const span = document.createElement('span');
-                    if (ch === ' ') {
-                        span.className = 'hb-letter space';
-                    } else {
-                        span.className = 'hb-letter';
-                        span.innerText = ch;
-                        allLetterEls.push(span);
-                    }
-                    rowDiv.appendChild(span);
-                });
-                lettersEl.appendChild(rowDiv);
-            });
-
-            // Show overlay
-            overlay.classList.add('show');
-
-            // Animate ALL letters one by one across both lines
-            allLetterEls.forEach((el, i) => {
-                setTimeout(() => el.classList.add('visible'), i * 110);
-            });
-
-            // Show emoji row after all letters
-            setTimeout(() => {
-                emojiRow.classList.add('visible');
-            }, allLetterEls.length * 110 + 200);
-
-            // After full animation, fade out and go to main page
-            const totalDelay = allLetterEls.length * 110 + 1800;
-            setTimeout(() => {
-                overlay.classList.add('fadeout');
-                setTimeout(() => {
-                    overlay.classList.remove('show');
-                    overlay.style.display = 'none';
-                    document.getElementById('p3').classList.remove('hidden');
-                    document.getElementById('p3').style.position = 'relative';
-                    document.getElementById('p3').style.overflowY = 'auto';
-                    startConfetti();
-                    initSparkleBg();
-                    initScrollObserver();
-                }, 1100);
-            }, totalDelay);
-        }
-
-        // ════════════════════════════════════════
-        //   SCROLL OBSERVER
-        // ════════════════════════════════════════
-        function initScrollObserver() {
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('visible');
-                    }
-                });
-            }, {
-                threshold: 0.1,
-                rootMargin: "0px 0px -50px 0px"
-            });
-
-            document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
-        }
-
-        // ════════════════════════════════════════
-        //   NO BUTTON ESCAPE
-        // ════════════════════════════════════════
-        function escapeNo(btn) {
-            const vw = window.innerWidth, vh = window.innerHeight;
-            const r = btn.getBoundingClientRect();
-            let nx = r.left + (Math.random() - .5) * vw * .6;
-            let ny = r.top + (Math.random() - .5) * vh * .6;
-            nx = Math.max(50, Math.min(vw - 120, nx));
-            ny = Math.max(20, Math.min(vh - 60, ny));
-            btn.style.position = 'fixed';
-            btn.style.left = nx + 'px';
-            btn.style.top = ny + 'px';
-            btn.style.zIndex = '9999';
-        }
-
-        // ════════════════════════════════════════
-        //   LIGHTBOX
-        // ════════════════════════════════════════
-        const fullImages = ['4.jpeg', '7.jpeg', '9.jpeg', '12.jpeg', '14.jpeg', '17.jpeg'];
-
-        function openLightbox(imgSrc, label, caption) {
-            const lbImg = document.getElementById('lbImg');
-            lbImg.src = imgSrc;
-            lbImg.style.objectFit = fullImages.includes(imgSrc) ? 'contain' : 'cover';
-            document.getElementById('lbLabel').innerText = label;
-            document.getElementById('lbCaption').innerText = caption || 'Write your memory here...';
-            document.getElementById('lightbox').classList.add('open');
-        }
-        function closeLightbox() {
-            document.getElementById('lightbox').classList.remove('open');
-        }
-        document.getElementById('lightbox').addEventListener('click', function (e) {
-            if (e.target === this) closeLightbox();
-        });
-
-        // ════════════════════════════════════════
-        //   SPARKLE BURST
-        // ════════════════════════════════════════
-        function spawnBurst(x, y) {
-            const emojis = ['✨', '💫', '⭐', '🌸', '💖', '🎉'];
-            for (let i = 0; i < 10; i++) {
-                const el = document.createElement('div');
-                el.className = 's-burst';
-                const angle = Math.random() * 360;
-                const dist = 60 + Math.random() * 80;
-                el.style.setProperty('--tx', `${Math.cos(angle * Math.PI / 180) * dist}px`);
-                el.style.setProperty('--ty', `${Math.sin(angle * Math.PI / 180) * dist}px`);
-                el.style.left = x + 'px';
-                el.style.top = y + 'px';
-                el.style.animationDelay = Math.random() * .3 + 's';
-                el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
-                document.body.appendChild(el);
-                setTimeout(() => el.remove(), 1200);
-            }
-        }
-    </script>
+<!-- GLOBAL SVG CLIPS -->
+<svg width="0" height="0" style="position:absolute;">
+    <defs>
+        <clipPath id="heartClip" clipPathUnits="objectBoundingBox">
+            <path
+                d="M0.5,0.95 L0.44,0.89 C0.2,0.67 0.05,0.54 0.05,0.38 C0.05,0.25 0.15,0.15 0.28,0.15 C0.36,0.15 0.43,0.18 0.48,0.24 C0.53,0.18 0.6,0.15 0.68,0.15 C0.81,0.15 0.91,0.25 0.91,0.38 C0.91,0.54 0.76,0.67 0.52,0.89 L0.5,0.95 Z" />
+        </clipPath>
+    </defs>
+</svg>
 </body>
 
 </html>
