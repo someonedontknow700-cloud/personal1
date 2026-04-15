@@ -113,7 +113,17 @@ const SONG = [
 
 function getCtx() {
     if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
+    if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+        // Play a silent sound to completely unlock audio context on iOS/Safari
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        gain.gain.value = 0;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(0);
+        osc.stop(audioCtx.currentTime + 0.1);
+    }
     return audioCtx;
 }
 
@@ -230,47 +240,10 @@ function initSparkleBg() {
     }
 }
 
-let micStream = null;
 
-// ─── MIC BLOW DETECTION ───
-function startMicDetection() {
-    if (!navigator.mediaDevices) return;
-    const meter = document.getElementById('micMeter');
-    const fill = document.getElementById('micBarFill');
-    meter.style.display = 'flex';
-
-    navigator.mediaDevices.getUserMedia({ audio: true, video: false })
-        .then(stream => {
-            micStream = stream;
-            const ctx = new (window.AudioContext || window.webkitAudioContext)();
-            const src = ctx.createMediaStreamSource(stream);
-            const analyser = ctx.createAnalyser();
-            analyser.fftSize = 256;
-            src.connect(analyser);
-            const data = new Uint8Array(analyser.frequencyBinCount);
-
-            function checkVolume() {
-                if (candlesBlown) return;
-                analyser.getByteFrequencyData(data);
-                const vol = data.reduce((a, b) => a + b, 0) / data.length;
-                fill.style.width = Math.min(vol * 2.5, 100) + '%';
-                if (vol > 28) {
-                    stream.getTracks().forEach(t => t.stop());
-                    blowCandles();
-                } else {
-                    requestAnimationFrame(checkVolume);
-                }
-            }
-            checkVolume();
-        })
-        .catch(() => {
-            meter.style.display = 'none';
-        });
-}
 
 function doActualBlow() {
     document.getElementById('blowHint').style.opacity = '0';
-    document.getElementById('micMeter').style.display = 'none';
     [1, 2, 3, 4].forEach((n, i) => {
         setTimeout(() => {
             const fl = document.getElementById('flame' + n);
@@ -686,31 +659,119 @@ document.addEventListener('visibilitychange', () => {
 });
 
 // ════════════════════════════════════════
-//   GIFT BOX INTRO
+//   PASSCODE INTRO
 // ════════════════════════════════════════
-function openGift() {
-    const box = document.getElementById('giftBox');
-    const hint = document.getElementById('giftHint');
-    if (box.classList.contains('opening')) return;
-    hint.classList.add('hidden-hint');
-    box.classList.add('opening');
-    box.style.animation = 'none';
-    const rect = box.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    for (let i = 0; i < 20; i++) spawnBurst(cx + (Math.random() - 0.5) * 60, cy + (Math.random() - 0.5) * 60);
-    setTimeout(() => {
-        const p0 = document.getElementById('p0');
-        p0.classList.add('hidden');
-        setTimeout(() => {
-            p0.classList.add('gone');
-            document.getElementById('p1').classList.remove('hidden');
+(function initPasscode() {
+    const CORRECT = '20042006';
+    let entered = '';
+    const MAX = 8;
 
-        }, 800);
-    }, 700);
-}
+    function updateDots() {
+        for (let i = 0; i < MAX; i++) {
+            const dot = document.getElementById('dot' + i);
+            if (dot) dot.classList.toggle('filled', i < entered.length);
+        }
+    }
+
+    function showError() {
+        const scene = document.querySelector('.passcode-scene');
+        const err = document.getElementById('passcodeError');
+        err.classList.remove('show');
+        scene.classList.remove('shake');
+        // Force reflow for re-triggering animation
+        void err.offsetWidth;
+        void scene.offsetWidth;
+        err.classList.add('show');
+        scene.classList.add('shake');
+        // Reset dots with a brief red flash
+        document.querySelectorAll('.dot').forEach(d => {
+            d.style.background = 'rgba(255,80,80,0.8)';
+            d.style.borderColor = '#ff5050';
+        });
+        setTimeout(() => {
+            entered = '';
+            updateDots();
+            document.querySelectorAll('.dot').forEach(d => {
+                d.style.background = '';
+                d.style.borderColor = '';
+            });
+            err.classList.remove('show');
+            scene.classList.remove('shake');
+        }, 1200);
+    }
+
+    function tryUnlock() {
+        if (entered === CORRECT) {
+            // Success!
+            const p0 = document.getElementById('p0');
+            // Burst effect
+            const cx = window.innerWidth / 2;
+            const cy = window.innerHeight / 2;
+            for (let i = 0; i < 20; i++) spawnBurst(cx + (Math.random() - 0.5) * 100, cy + (Math.random() - 0.5) * 100);
+            p0.classList.add('hidden');
+            setTimeout(() => {
+                p0.classList.add('gone');
+                document.getElementById('p1').classList.remove('hidden');
+            }, 800);
+        } else {
+            showError();
+        }
+    }
+
+    function pressKey(n) {
+        if (entered.length >= MAX) return;
+        entered += n;
+        updateDots();
+        if (entered.length === MAX) {
+            setTimeout(tryUnlock, 250);
+        }
+    }
+
+    function pressBackspace() {
+        if (entered.length === 0) return;
+        entered = entered.slice(0, -1);
+        updateDots();
+        const err = document.getElementById('passcodeError');
+        err.classList.remove('show');
+    }
+
+    function setup() {
+        // Number keys
+        document.querySelectorAll('.numkey[data-n]').forEach(btn => {
+            btn.addEventListener('click', () => pressKey(btn.dataset.n));
+        });
+        // Clear / backspace
+        const clearBtn = document.getElementById('numClear');
+        if (clearBtn) clearBtn.addEventListener('click', pressBackspace);
+        // Enter: manually trigger check
+        const enterBtn = document.getElementById('numEnter');
+        if (enterBtn) enterBtn.addEventListener('click', () => {
+            if (entered.length > 0) tryUnlock();
+        });
+        // Physical keyboard support
+        document.addEventListener('keydown', (e) => {
+            const p0 = document.getElementById('p0');
+            if (!p0 || p0.classList.contains('gone') || p0.classList.contains('hidden')) return;
+            if (e.key >= '0' && e.key <= '9') pressKey(e.key);
+            else if (e.key === 'Backspace') pressBackspace();
+            else if (e.key === 'Enter') { if (entered.length > 0) tryUnlock(); }
+        });
+    }
+
+    // Script is deferred so DOM is already ready
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setup);
+    } else {
+        setup();
+    }
+})();
+
+
 
 function goToCake() {
+    // Initialize audio context synchronously during the click to satisfy browser policies
+    getCtx();
+
     document.getElementById('p1').classList.add('hidden');
     setTimeout(() => {
         document.getElementById('p1').classList.add('gone');
@@ -718,7 +779,6 @@ function goToCake() {
         playSong();
         setTimeout(() => {
             document.getElementById('blowHint').classList.add('show');
-            startMicDetection();
         }, 1800);
     }, 800);
 }
@@ -1028,23 +1088,53 @@ function initAmbientHearts() {
 //   EVENT LISTENERS — Initialization
 // ════════════════════════════════════════
 document.addEventListener('DOMContentLoaded', () => {
-    // Gift Box
-    document.getElementById('giftBox')?.addEventListener('click', openGift);
-
     // Cake
     document.getElementById('cakeWrap')?.addEventListener('click', blowCandles);
 
-    // Surprise Yes/No
+    // Surprise — YES button
     document.getElementById('yesBtn')?.addEventListener('click', (e) => {
         yesClickBurst(e);
         goToCake();
     });
 
-    const noBtn = document.getElementById('noBtn');
-    if (noBtn) {
-        noBtn.addEventListener('mouseover', () => escapeNo(noBtn));
-        noBtn.addEventListener('click', () => escapeNo(noBtn));
-    }
+    // Surprise — NO button → show "How dare you" view
+    document.getElementById('noBtn')?.addEventListener('click', () => {
+        const normal = document.getElementById('normalView');
+        const howdare = document.getElementById('howDareView');
+        normal.style.transition = 'opacity 0.3s';
+        normal.style.opacity = '0';
+        setTimeout(() => {
+            normal.style.display = 'none';
+            howdare.style.display = 'block';
+            howdare.style.opacity = '0';
+            howdare.style.transition = 'opacity 0.3s';
+            // Shake the card
+            const card = document.querySelector('.surprise-card');
+            card.classList.add('howdare-shake');
+            setTimeout(() => card.classList.remove('howdare-shake'), 600);
+            requestAnimationFrame(() => {
+                howdare.style.opacity = '1';
+            });
+        }, 300);
+    });
+
+    // Try Again button → go back to normal view
+    document.getElementById('tryAgainBtn')?.addEventListener('click', (e) => {
+        yesClickBurst(e);
+        const normal = document.getElementById('normalView');
+        const howdare = document.getElementById('howDareView');
+        howdare.style.transition = 'opacity 0.3s';
+        howdare.style.opacity = '0';
+        setTimeout(() => {
+            howdare.style.display = 'none';
+            normal.style.display = 'block';
+            normal.style.opacity = '0';
+            normal.style.transition = 'opacity 0.4s';
+            requestAnimationFrame(() => {
+                normal.style.opacity = '1';
+            });
+        }, 300);
+    });
 
     // Music Bar
     document.getElementById('musicBar')?.addEventListener('click', toggleMusic);
@@ -1462,9 +1552,9 @@ function playSelectedSong(file, index) {
     activeSong.loop = true;
 
     activeSong.onerror = () => {
-        // If song1.mp3 fails, try song.mp3 as a master fallback
-        if (file === 'song1.mp3') {
-            console.log("song1.mp3 not found, trying song.mp3...");
+        // If song 1.mp3 fails, try song.mp3 as a master fallback
+        if (file === 'song 1.mp3') {
+            console.log("song 1.mp3 not found, trying song.mp3...");
             playSelectedSong('song.mp3', index);
         } else {
             console.log("No audio file found, playing synth twinkles.");
